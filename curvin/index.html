@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="通用 CurvIN 的前向公式、实轴曲率、手算示例和实验结果，以及五点结构归档。">
+  <meta name="description" content="通用 CurvIN 的前向公式、手算示例、26 项基线对照与五点结构归档。">
   <title>CurvIN 怎样用曲率计算交互</title>
   <meta property="og:title" content="CurvIN 怎样用曲率计算交互">
   <meta property="og:type" content="article">
@@ -875,6 +875,20 @@
     .current-scroll tbody th:first-child { background: var(--article-panel); }
     .current-architecture td, .current-architecture thead th { text-align: start; }
     .current-architecture td { white-space: normal; min-inline-size: 8rem; }
+    .curvin-reference-controls { padding-inline: 0; }
+    .curvin-reference-scroll { overflow: auto; max-block-size: min(35rem, 67vh); }
+    .curvin-reference-table { min-inline-size: 62rem; }
+    .curvin-reference-table caption {
+      padding-block: .55rem;
+      background: var(--article-panel);
+      color: var(--muted);
+      text-align: start;
+      font-size: .8125rem;
+    }
+    .curvin-reference-table thead .curvin-col { background: #dcece6; }
+    .curvin-reference-table tbody .curvin-col { background: var(--article-math); }
+    .curvin-reference-table strong { color: var(--article-accent); }
+
     .current-edition details .current-scroll { color: var(--ink); }
 
     @media (max-width: 40rem) {
@@ -966,7 +980,7 @@
       </div>
       <nav class="header-links" aria-label="快速链接">
         <a href="#current-forward">前向公式</a>
-        <a href="#current-benchmarks">实验结果</a>
+        <a href="#current-benchmarks">基线对照</a>
         <a href="#archived-model">五点版归档</a>
       </nav>
     </div>
@@ -981,7 +995,7 @@
           <a href="#current-forward">一层怎么算</a>
           <a href="#current-curvature">曲率从哪里来</a>
           <a href="#current-parameters">参数</a>
-          <a href="#current-benchmarks">实验结果</a>
+          <a href="#current-benchmarks">基线对照</a>
           <a href="#current-ablation">消融</a>
         </nav>
       </header>
@@ -1159,7 +1173,63 @@
       </section>
 
       <section class="current-block" id="current-benchmarks" aria-labelledby="current-results-title">
-        <h3 id="current-results-title">等参数预算实验</h3>
+        <h3 id="current-results-title">26 项全基线对照</h3>
+        <!-- curvin-baselines:start -->
+        <p>通用 CurvIN 与八个参考基线在 26 项任务上对齐数据划分、基础参数预算 <var>P</var><sub>0</sub> 和 6,000 步训练预算。三个报告种子均为 71201、71202 和 71203。CurvIN 的全任务平均名次是 1.96，14 项排名第一（含并列）。</p>
+        <div class="table-controls curvin-reference-controls" id="curvin-reference-controls" hidden>
+          <div class="task-control">
+            <label for="curvin-reference-kind">任务类型</label>
+            <select id="curvin-reference-kind">
+              <option value="all">全部任务</option>
+              <option value="classification">分类</option>
+              <option value="regression">真实回归</option>
+              <option value="synthetic">合成回归</option>
+            </select>
+          </div>
+          <span id="curvin-reference-count" role="status">26 项</span>
+        </div>
+        <div class="current-scroll score-scroll curvin-reference-scroll" tabindex="0" role="region" aria-label="CurvIN 与基线逐项成绩，可滚动" aria-describedby="curvin-reference-note">
+          <table class="score-table curvin-reference-table" id="curvin-reference-table">
+            <caption>基础预算 <var>P</var><sub>0</sub> 下的测试分数，三个种子的平均值</caption>
+            <thead><tr><th scope="col" class="score-task">任务</th><th scope="col">指标</th><th scope="col" class="curvin-col">CurvIN</th><th scope="col" aria-label="CurvIN 名次">名次</th><th scope="col">MLP</th><th scope="col">KAN</th><th scope="col">MultKAN</th><th scope="col">TabM</th><th scope="col">FAN</th><th scope="col">PAU</th><th scope="col">ACON-C</th><th scope="col">Product</th><th scope="col">目标参数</th><th scope="col" aria-label="CurvIN 实际参数">实际参数</th></tr></thead>
+            <tbody class="score-group" data-kind="classification">
+              <tr data-task="adult"><th class="score-task" scope="row">Adult</th><td class="score-metric">准确率</td><td class="curvin-col" title="实际参数 16,395" data-mean="0.85208056662239928">85.208%</td><td class="score-rank">4</td><td title="实际参数 16,407" data-mean="0.84880478087649402">84.880%</td><td title="实际参数 16,800" data-mean="0.85351925630810099">85.352%</td><td title="实际参数 15,170" data-mean="0.85245683930942895">85.246%</td><td title="实际参数 16,298" data-mean="0.85498007968127487"><strong>85.498%</strong></td><td title="实际参数 16,912" data-mean="0.85073041168658703">85.073%</td><td title="实际参数 16,427" data-mean="0.84484285081894639">84.484%</td><td title="实际参数 16,353" data-mean="0.84876051350154935">84.876%</td><td title="实际参数 16,538" data-mean="0.85026560424966802">85.027%</td><td class="param-col">16,384</td><td class="param-col">16,395</td></tr>
+              <tr data-task="cifar10"><th class="score-task" scope="row">CIFAR-10</th><td class="score-metric">准确率</td><td class="curvin-col" title="实际参数 391,690" data-mean="0.56179999999999997"><strong>56.180%</strong></td><td class="score-rank">1</td><td title="实际参数 394,471" data-mean="0.5410666666666667">54.107%</td><td title="实际参数 402,350" data-mean="0.47370000000000001">47.370%</td><td title="实际参数 401,890" data-mean="0.46713333333333334">46.713%</td><td title="实际参数 391,378" data-mean="0.52773333333333339">52.773%</td><td title="实际参数 391,750" data-mean="0.53383333333333327">53.383%</td><td title="实际参数 394,491" data-mean="0.52776666666666672">52.777%</td><td title="实际参数 391,874" data-mean="0.54433333333333334">54.433%</td><td title="实际参数 395,902" data-mean="0.52310000000000001">52.310%</td><td class="param-col">393,216</td><td class="param-col">391,690</td></tr>
+              <tr data-task="cifar100"><th class="score-task" scope="row">CIFAR-100</th><td class="score-metric">准确率</td><td class="curvin-col" title="实际参数 393,620" data-mean="0.27029999999999998">27.030%</td><td class="score-rank">2</td><td title="实际参数 391,967" data-mean="0.26196666666666668">26.197%</td><td title="实际参数 382,080" data-mean="0.17496666666666666">17.497%</td><td title="实际参数 379,840" data-mean="0.14486666666666667">14.487%</td><td title="实际参数 392,608" data-mean="0.20829999999999999">20.830%</td><td title="实际参数 388,526" data-mean="0.23386666666666667">23.387%</td><td title="实际参数 391,987" data-mean="0.24706666666666666">24.707%</td><td title="实际参数 392,681" data-mean="0.27723333333333333"><strong>27.723%</strong></td><td title="实际参数 395,164" data-mean="0.22563333333333332">22.563%</td><td class="param-col">393,216</td><td class="param-col">393,620</td></tr>
+              <tr data-task="covertype"><th class="score-task" scope="row">Covertype</th><td class="score-metric">准确率</td><td class="curvin-col" title="实际参数 16,605" data-mean="0.88398047855088424">88.398%</td><td class="score-rank">2</td><td title="实际参数 16,307" data-mean="0.87447601126002084">87.448%</td><td title="实际参数 16,200" data-mean="0.85101126002080663">85.101%</td><td title="实际参数 16,100" data-mean="0.84324704730432654">84.325%</td><td title="实际参数 16,552" data-mean="0.75900725169818251">75.901%</td><td title="实际参数 15,925" data-mean="0.85869132856006369">85.869%</td><td title="实际参数 16,327" data-mean="0.90313475307508717"><strong>90.313%</strong></td><td title="实际参数 16,373" data-mean="0.86086760296187503">86.087%</td><td title="实际参数 16,573" data-mean="0.83860764335108007">83.861%</td><td class="param-col">16,384</td><td class="param-col">16,605</td></tr>
+              <tr data-task="digits"><th class="score-task" scope="row">Digits</th><td class="score-metric">准确率</td><td class="curvin-col" title="实际参数 16,843" data-mean="0.98888888888888893"><strong>98.889%</strong></td><td class="score-rank">1</td><td title="实际参数 16,255" data-mean="0.98148148148148151">98.148%</td><td title="实际参数 16,560" data-mean="0.96049382716049381">96.049%</td><td title="实际参数 15,720" data-mean="0.94567901234567897">94.568%</td><td title="实际参数 16,690" data-mean="0.97530864197530864">97.531%</td><td title="实际参数 17,020" data-mean="0.98765432098765427">98.765%</td><td title="实际参数 16,275" data-mean="0.98148148148148151">98.148%</td><td title="实际参数 16,285" data-mean="0.97777777777777775">97.778%</td><td title="实际参数 16,502" data-mean="0.98148148148148151">98.148%</td><td class="param-col">16,384</td><td class="param-col">16,843</td></tr>
+              <tr data-task="isolet"><th class="score-task" scope="row">ISOLET</th><td class="score-metric">准确率</td><td class="curvin-col" title="实际参数 98,291" data-mean="0.94889886679495405">94.890%</td><td class="score-rank">6</td><td title="实际参数 98,070" data-mean="0.95253367543296985">95.253%</td><td title="实际参数 98,700" data-mean="0.94312593542869361">94.313%</td><td title="实际参数 97,470" data-mean="0.88988667949540301">88.989%</td><td title="实际参数 97,589" data-mean="0.9583066067992303">95.831%</td><td title="实际参数 99,086" data-mean="0.95018174043190085">95.018%</td><td title="实际参数 98,090" data-mean="0.93906350224502888">93.906%</td><td title="实际参数 97,928" data-mean="0.95894804361770369"><strong>95.895%</strong></td><td title="实际参数 98,306" data-mean="0.95381654906991664">95.382%</td><td class="param-col">98,304</td><td class="param-col">98,291</td></tr>
+              <tr data-task="letter"><th class="score-task" scope="row">Letter</th><td class="score-metric">准确率</td><td class="curvin-col" title="实际参数 16,390" data-mean="0.96955555555555561"><strong>96.956%</strong></td><td class="score-rank">1</td><td title="实际参数 16,442" data-mean="0.96311111111111114">96.311%</td><td title="实际参数 16,750" data-mean="0.95277777777777772">95.278%</td><td title="实际参数 15,980" data-mean="0.94866666666666666">94.867%</td><td title="实际参数 16,034" data-mean="0.72611111111111115">72.611%</td><td title="实际参数 16,816" data-mean="0.96777777777777785">96.778%</td><td title="实际参数 16,462" data-mean="0.96599999999999997">96.600%</td><td title="实际参数 16,301" data-mean="0.96533333333333338">96.533%</td><td title="实际参数 16,290" data-mean="0.96677777777777774">96.678%</td><td class="param-col">16,384</td><td class="param-col">16,390</td></tr>
+              <tr data-task="mnist"><th class="score-task" scope="row">MNIST</th><td class="score-metric">准确率</td><td class="curvin-col" title="实际参数 98,122" data-mean="0.98150000000000004"><strong>98.150%</strong></td><td class="score-rank">1</td><td title="实际参数 98,655" data-mean="0.9748">97.480%</td><td title="实际参数 96,720" data-mean="0.95740000000000003">95.740%</td><td title="实际参数 96,280" data-mean="0.9533666666666667">95.337%</td><td title="实际参数 98,408" data-mean="0.97183333333333333">97.183%</td><td title="实际参数 99,070" data-mean="0.9711333333333334">97.113%</td><td title="实际参数 98,675" data-mean="0.97296666666666665">97.297%</td><td title="实际参数 98,290" data-mean="0.97843333333333338">97.843%</td><td title="实际参数 98,494" data-mean="0.97516666666666663">97.517%</td><td class="param-col">98,304</td><td class="param-col">98,122</td></tr>
+              <tr data-task="wdbc"><th class="score-task" scope="row">WDBC</th><td class="score-metric">准确率</td><td class="curvin-col" title="实际参数 16,486" data-mean="0.98837209302325579"><strong>98.837%</strong></td><td class="score-rank">1</td><td title="实际参数 16,354" data-mean="0.98449612403100772">98.450%</td><td title="实际参数 16,660" data-mean="0.95736434108527135">95.736%</td><td title="实际参数 16,800" data-mean="0.95348837209302328">95.349%</td><td title="实际参数 16,216" data-mean="0.98837209302325579"><strong>98.837%</strong></td><td title="实际参数 15,872" data-mean="0.98449612403100772">98.450%</td><td title="实际参数 16,374" data-mean="0.98449612403100772">98.450%</td><td title="实际参数 16,502" data-mean="0.98062015503875966">98.062%</td><td title="实际参数 16,202" data-mean="0.98837209302325579"><strong>98.837%</strong></td><td class="param-col">16,384</td><td class="param-col">16,486</td></tr>
+            </tbody>
+            <tbody class="score-group" data-kind="regression">
+              <tr data-task="airfoil"><th class="score-task" scope="row">Airfoil</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,471" data-mean="0.032419120315956861"><strong>0.032419</strong></td><td class="score-rank">1</td><td title="实际参数 16,369" data-mean="0.037580796827872597">0.037581</td><td title="实际参数 16,720" data-mean="0.033633274336655937">0.033633</td><td title="实际参数 16,720" data-mean="0.036560157934824623">0.03656</td><td title="实际参数 16,489" data-mean="0.085975281894207001">0.085975</td><td title="实际参数 15,851" data-mean="0.049816269427537918">0.049816</td><td title="实际参数 16,389" data-mean="0.036231139053901039">0.036231</td><td title="实际参数 16,336" data-mean="0.034821318462491035">0.034821</td><td title="实际参数 16,444" data-mean="0.21843933562437692">0.21844</td><td class="param-col">16,384</td><td class="param-col">16,471</td></tr>
+              <tr data-task="california_housing"><th class="score-task" scope="row">California Housing</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,443" data-mean="0.21263629870615983">0.21264</td><td class="score-rank">5</td><td title="实际参数 16,483" data-mean="0.21244036157925925">0.21244</td><td title="实际参数 16,200" data-mean="0.19388223191102347"><strong>0.19388</strong></td><td title="实际参数 16,320" data-mean="0.200791468222936">0.20079</td><td title="实际参数 16,248" data-mean="0.23016688724358877">0.23017</td><td title="实际参数 16,151" data-mean="0.22069790462652841">0.2207</td><td title="实际参数 16,503" data-mean="0.21078490714232126">0.21078</td><td title="实际参数 16,441" data-mean="0.21473881105581918">0.21474</td><td title="实际参数 16,236" data-mean="0.42367028196652728">0.42367</td><td class="param-col">16,384</td><td class="param-col">16,443</td></tr>
+              <tr data-task="diabetes"><th class="score-task" scope="row">Diabetes</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,471" data-mean="0.57332660428327109">0.57333</td><td class="score-rank">3</td><td title="实际参数 16,471" data-mean="0.54353028535842896"><strong>0.54353</strong></td><td title="实际参数 16,100" data-mean="0.58266840378443396">0.58267</td><td title="实际参数 16,540" data-mean="0.78207637866338098">0.78208</td><td title="实际参数 16,396" data-mean="0.57637778917948401">0.57638</td><td title="实际参数 16,351" data-mean="0.77130178610483802">0.7713</td><td title="实际参数 16,491" data-mean="0.74067956209182739">0.74068</td><td title="实际参数 16,423" data-mean="0.55915075540542603">0.55915</td><td title="实际参数 16,213" data-mean="0.62880980968475342">0.62881</td><td class="param-col">16,384</td><td class="param-col">16,471</td></tr>
+              <tr data-task="wine"><th class="score-task" scope="row">Wine</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,511" data-mean="0.55929294162326393">0.55929</td><td class="score-rank">4</td><td title="实际参数 16,336" data-mean="0.55720160404841101">0.5572</td><td title="实际参数 16,450" data-mean="0.54192543029785156">0.54193</td><td title="实际参数 16,270" data-mean="0.57753755648930871">0.57754</td><td title="实际参数 16,470" data-mean="0.49057384332021076"><strong>0.49057</strong></td><td title="实际参数 16,451" data-mean="0.56448853015899658">0.56449</td><td title="实际参数 16,356" data-mean="0.58214229345321655">0.58214</td><td title="实际参数 16,285" data-mean="0.58055659135182702">0.58056</td><td title="实际参数 16,381" data-mean="0.61909772952397668">0.6191</td><td class="param-col">16,384</td><td class="param-col">16,511</td></tr>
+            </tbody>
+            <tbody class="score-group" data-kind="synthetic">
+              <tr data-task="additive"><th class="score-task" scope="row">additive</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,391" data-mean="5.114414373489732e-08"><strong>5.1144e-08</strong></td><td class="score-rank">1</td><td title="实际参数 16,501" data-mean="3.5053337796853157e-06">3.5053e-06</td><td title="实际参数 16,340" data-mean="3.4348309441156744e-07">3.4348e-07</td><td title="实际参数 16,300" data-mean="3.6195601182953396e-07">3.6196e-07</td><td title="实际参数 16,414" data-mean="0.00088567178075512254">0.00088567</td><td title="实际参数 17,005" data-mean="1.3463095456245355e-06">1.3463e-06</td><td title="实际参数 16,265" data-mean="8.1849469779626816e-07">8.1849e-07</td><td title="实际参数 16,471" data-mean="1.6465664126978179e-06">1.6466e-06</td><td title="实际参数 16,270" data-mean="0.0043885828927159309">0.0043886</td><td class="param-col">16,384</td><td class="param-col">16,391</td></tr>
+              <tr data-task="paper_bessel"><th class="score-task" scope="row">paper_bessel</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,421" data-mean="7.3921641030594287e-10"><strong>7.3922e-10</strong></td><td class="score-rank">1</td><td title="实际参数 16,383" data-mean="5.7266428484581411e-05">5.7266e-05</td><td title="实际参数 16,800" data-mean="8.7753718958083482e-08">8.7754e-08</td><td title="实际参数 16,620" data-mean="6.6227350714598288e-08">6.6227e-08</td><td title="实际参数 16,189" data-mean="0.0078716947076221313">0.0078717</td><td title="实际参数 16,693" data-mean="2.6744888259599975e-07">2.6745e-07</td><td title="实际参数 16,401" data-mean="2.0625703124702945e-06">2.0626e-06</td><td title="实际参数 16,360" data-mean="9.6391457494367696e-06">9.6391e-06</td><td title="实际参数 16,466" data-mean="0.40633616844813031">0.40634</td><td class="param-col">16,384</td><td class="param-col">16,421</td></tr>
+              <tr data-task="paper_deep4"><th class="score-task" scope="row">paper_deep4</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,391" data-mean="1.769197842804715e-05"><strong>1.7692e-05</strong></td><td class="score-rank">1</td><td title="实际参数 16,501" data-mean="0.00076841004192829132">0.00076841</td><td title="实际参数 16,340" data-mean="0.00013589720765594393">0.0001359</td><td title="实际参数 16,300" data-mean="9.8231768788537011e-05">9.8232e-05</td><td title="实际参数 16,414" data-mean="0.048440183202425637">0.04844</td><td title="实际参数 17,005" data-mean="0.00053997050660351909">0.00053997</td><td title="实际参数 16,265" data-mean="0.00070925920347993576">0.00070926</td><td title="实际参数 16,471" data-mean="0.00026757306962584454">0.00026757</td><td title="实际参数 16,270" data-mean="0.35190293192863464">0.3519</td><td class="param-col">16,384</td><td class="param-col">16,391</td></tr>
+              <tr data-task="paper_exp_sine"><th class="score-task" scope="row">paper_exp_sine</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,501" data-mean="3.9603010767071584e-07"><strong>3.9603e-07</strong></td><td class="score-rank">1</td><td title="实际参数 16,507" data-mean="1.0312790436728392e-05">1.0313e-05</td><td title="实际参数 16,380" data-mean="1.2383584551874567e-06">1.2384e-06</td><td title="实际参数 16,260" data-mean="8.980633576053757e-07">8.9806e-07</td><td title="实际参数 16,264" data-mean="0.0019676105584949255">0.0019676</td><td title="实际参数 16,797" data-mean="4.7171258756861789e-06">4.7171e-06</td><td title="实际参数 16,271" data-mean="3.3318082538850526e-06">3.3318e-06</td><td title="实际参数 16,483" data-mean="1.2808971102155434e-05">1.2809e-05</td><td title="实际参数 16,281" data-mean="0.053828589618206024">0.053829</td><td class="param-col">16,384</td><td class="param-col">16,501</td></tr>
+              <tr data-task="paper_highdim100"><th class="score-task" scope="row">paper_highdim100</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,297" data-mean="0.56379856665929162">0.5638</td><td class="score-rank">3</td><td title="实际参数 16,255" data-mean="0.91147983074188232">0.91148</td><td title="实际参数 16,100" data-mean="0.00063039170345291495"><strong>0.00063039</strong></td><td title="实际参数 16,920" data-mean="0.00085089369288956129">0.00085089</td><td title="实际参数 16,166" data-mean="0.76990397771199548">0.7699</td><td title="实际参数 16,531" data-mean="0.97604199250539148">0.97604</td><td title="实际参数 16,275" data-mean="0.88094005982081092">0.88094</td><td title="实际参数 16,491" data-mean="0.95433336496353149">0.95433</td><td title="实际参数 16,484" data-mean="1.0720456441243489">1.072</td><td class="param-col">16,384</td><td class="param-col">16,297</td></tr>
+              <tr data-task="paper_product"><th class="score-task" scope="row">paper_product</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,501" data-mean="1.1224611048040363e-07">1.1225e-07</td><td class="score-rank">2</td><td title="实际参数 16,507" data-mean="1.4217538932825846e-06">1.4218e-06</td><td title="实际参数 16,200" data-mean="1.0556176827473489e-06">1.0556e-06</td><td title="实际参数 16,260" data-mean="1.337802359557827e-06">1.3378e-06</td><td title="实际参数 16,264" data-mean="0.0014760340175901849">0.001476</td><td title="实际参数 16,797" data-mean="6.7168929263061727e-07">6.7169e-07</td><td title="实际参数 16,271" data-mean="2.2812882131499159e-06">2.2813e-06</td><td title="实际参数 16,483" data-mean="8.1552159751178499e-07">8.1552e-07</td><td title="实际参数 16,281" data-mean="6.3312982537725637e-15"><strong>6.3313e-15</strong></td><td class="param-col">16,384</td><td class="param-col">16,501</td></tr>
+              <tr data-task="product2"><th class="score-task" scope="row">product2</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,391" data-mean="5.8547925914827679e-08">5.8548e-08</td><td class="score-rank">2</td><td title="实际参数 16,501" data-mean="3.8958004703696741e-07">3.8958e-07</td><td title="实际参数 16,340" data-mean="7.6660024698564186e-08">7.666e-08</td><td title="实际参数 16,300" data-mean="7.8431760641706205e-08">7.8432e-08</td><td title="实际参数 16,414" data-mean="0.00015350763472573212">0.00015351</td><td title="实际参数 17,005" data-mean="2.7084826588937477e-07">2.7085e-07</td><td title="实际参数 16,265" data-mean="1.3250885899651621e-07">1.3251e-07</td><td title="实际参数 16,471" data-mean="3.4925046558479761e-07">3.4925e-07</td><td title="实际参数 16,270" data-mean="6.1703585759372481e-10"><strong>6.1704e-10</strong></td><td class="param-col">16,384</td><td class="param-col">16,391</td></tr>
+              <tr data-task="product4"><th class="score-task" scope="row">product4</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,391" data-mean="2.8171461489516031e-07">2.8171e-07</td><td class="score-rank">2</td><td title="实际参数 16,501" data-mean="5.404771097043219e-06">5.4048e-06</td><td title="实际参数 16,340" data-mean="2.0536215288302628e-06">2.0536e-06</td><td title="实际参数 16,300" data-mean="9.4963509885322617e-07">9.4964e-07</td><td title="实际参数 16,414" data-mean="0.00036966322416750091">0.00036966</td><td title="实际参数 17,005" data-mean="5.4145807553140912e-06">5.4146e-06</td><td title="实际参数 16,265" data-mean="7.8200090077492257e-07">7.82e-07</td><td title="实际参数 16,471" data-mean="4.0477546766245114e-06">4.0478e-06</td><td title="实际参数 16,270" data-mean="5.4281070749340188e-09"><strong>5.4281e-09</strong></td><td class="param-col">16,384</td><td class="param-col">16,391</td></tr>
+              <tr data-task="sin_product"><th class="score-task" scope="row">sin_product</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,391" data-mean="3.4197498166577134e-08"><strong>3.4197e-08</strong></td><td class="score-rank">1</td><td title="实际参数 16,501" data-mean="1.1246559855256541e-05">1.1247e-05</td><td title="实际参数 16,340" data-mean="1.1609915494166974e-06">1.161e-06</td><td title="实际参数 16,300" data-mean="1.6556336959183682e-06">1.6556e-06</td><td title="实际参数 16,414" data-mean="0.0014301497139967978">0.0014301</td><td title="实际参数 17,005" data-mean="1.8778719095280394e-06">1.8779e-06</td><td title="实际参数 16,265" data-mean="1.5049127644791345e-06">1.5049e-06</td><td title="实际参数 16,471" data-mean="3.3822000204963842e-06">3.3822e-06</td><td title="实际参数 16,270" data-mean="0.0046195747951666517">0.0046196</td><td class="param-col">16,384</td><td class="param-col">16,391</td></tr>
+              <tr data-task="sin_product_high"><th class="score-task" scope="row">sin_product_high</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,391" data-mean="0.00083315137696141994">0.00083315</td><td class="score-rank">2</td><td title="实际参数 16,503" data-mean="0.23549318313598633">0.23549</td><td title="实际参数 16,340" data-mean="0.00023828315897844732"><strong>0.00023828</strong></td><td title="实际参数 16,300" data-mean="0.0011049667761350672">0.001105</td><td title="实际参数 16,414" data-mean="0.18570318321386972">0.1857</td><td title="实际参数 17,005" data-mean="0.33162786953228834">0.33163</td><td title="实际参数 16,265" data-mean="0.037156861818705998">0.037157</td><td title="实际参数 16,471" data-mean="0.2410439153512319">0.24104</td><td title="实际参数 16,270" data-mean="0.49047198891639709">0.49047</td><td class="param-col">16,384</td><td class="param-col">16,391</td></tr>
+              <tr data-task="sin_sum"><th class="score-task" scope="row">sin_sum</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,391" data-mean="5.5285668783729612e-08"><strong>5.5286e-08</strong></td><td class="score-rank">1</td><td title="实际参数 16,501" data-mean="3.1237708147576391e-06">3.1238e-06</td><td title="实际参数 16,340" data-mean="1.5309801710827742e-06">1.531e-06</td><td title="实际参数 16,300" data-mean="1.9667932065203786e-06">1.9668e-06</td><td title="实际参数 16,414" data-mean="0.0026736282743513584">0.0026736</td><td title="实际参数 17,005" data-mean="2.4542079302136699e-07">2.4542e-07</td><td title="实际参数 16,265" data-mean="8.2153792391181923e-07">8.2154e-07</td><td title="实际参数 16,471" data-mean="3.9412514828048488e-06">3.9413e-06</td><td title="实际参数 16,270" data-mean="0.22562045355637869">0.22562</td><td class="param-col">16,384</td><td class="param-col">16,391</td></tr>
+              <tr data-task="unary_high"><th class="score-task" scope="row">unary_high</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,391" data-mean="4.6451370963040972e-06"><strong>4.6451e-06</strong></td><td class="score-rank">1</td><td title="实际参数 16,501" data-mean="0.20573004583517709">0.20573</td><td title="实际参数 16,340" data-mean="9.1216725195408799e-06">9.1217e-06</td><td title="实际参数 15,580" data-mean="1.1656337240613842e-05">1.1656e-05</td><td title="实际参数 16,414" data-mean="0.18258403738339743">0.18258</td><td title="实际参数 17,005" data-mean="0.00094589852475716418">0.0009459</td><td title="实际参数 16,265" data-mean="9.1149727571367592e-05">9.115e-05</td><td title="实际参数 16,471" data-mean="0.11247414443641901">0.11247</td><td title="实际参数 16,270" data-mean="0.48828365405400592">0.48828</td><td class="param-col">16,384</td><td class="param-col">16,391</td></tr>
+              <tr data-task="unary_low"><th class="score-task" scope="row">unary_low</th><td class="score-metric">MSE</td><td class="curvin-col" title="实际参数 16,391" data-mean="1.390658580883534e-08"><strong>1.3907e-08</strong></td><td class="score-rank">1</td><td title="实际参数 16,501" data-mean="1.7508032973031125e-06">1.7508e-06</td><td title="实际参数 16,340" data-mean="2.2188694733434508e-07">2.2189e-07</td><td title="实际参数 16,300" data-mean="1.6008825317233763e-07">1.6009e-07</td><td title="实际参数 16,414" data-mean="0.00027338114159647375">0.00027338</td><td title="实际参数 17,005" data-mean="3.4615082356026505e-08">3.4615e-08</td><td title="实际参数 16,265" data-mean="5.8962572779819311e-07">5.8963e-07</td><td title="实际参数 16,471" data-mean="7.2846162879613985e-07">7.2846e-07</td><td title="实际参数 16,270" data-mean="0.0043873532364765806">0.0043874</td><td class="param-col">16,384</td><td class="param-col">16,391</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" id="curvin-reference-note">粗体标出每项最优均值。准确率越高越好，测试 MSE 越低越好。八个基线取原三种子协议的共同训练记录，CurvIN 使用通用版的当前训练配方。实际参数随宽度取整，可悬停在分数上查看。</p>
+        <!-- curvin-baselines:end -->
+        <details id="curvin-paired-benchmark">
+          <summary>与五点版使用同一训练器的配对实验</summary>
         <p>CurvIN 与归档五点模型共用数据划分、训练设置和种子，对齐目标参数预算。表中的成绩是三个种子的测试均值。</p>
         <div class="current-scroll" role="region" tabindex="0" aria-labelledby="budget-caption">
           <table class="rank-table">
@@ -1176,6 +1246,7 @@
             </tbody>
           </table>
         </div>
+        </details>
       </section>
 
       <section class="current-block" id="current-ablation" aria-labelledby="current-ablation-title">
@@ -2219,11 +2290,11 @@
     }
     document.getElementById("ring-hint").hidden = false;
 
-    const tableControls = document.querySelector(".table-controls");
+    const tableControls = document.querySelector("#results .table-controls");
     const taskKind = document.getElementById("score-kind");
     const scoreCount = document.getElementById("score-count");
     const scoreScroll = document.getElementById("score-scroll");
-    const scoreGroups = [...document.querySelectorAll(".score-group")];
+    const scoreGroups = [...scoreScroll.querySelectorAll(".score-group")];
 
     function filterScores() {
       const budget = tableControls.querySelector('input[name="score-budget"]:checked').value;
@@ -2243,6 +2314,26 @@
     filterScores();
     tableControls.hidden = false;
     scoreCount.hidden = false;
+
+    const referenceControls = document.getElementById("curvin-reference-controls");
+    const referenceKind = document.getElementById("curvin-reference-kind");
+    const referenceCount = document.getElementById("curvin-reference-count");
+    const referenceTable = document.getElementById("curvin-reference-table");
+
+    function filterReferences() {
+      let count = 0;
+      for (const group of referenceTable.tBodies) {
+        const visible = referenceKind.value === "all" || group.dataset.kind === referenceKind.value;
+        group.hidden = !visible;
+        if (visible) count += group.rows.length;
+      }
+      referenceCount.textContent = count + " 项";
+      referenceTable.parentElement.scrollTop = 0;
+    }
+
+    referenceKind.addEventListener("change", filterReferences);
+    referenceControls.hidden = false;
+    filterReferences();
   </script>
 </body>
 </html>
