@@ -1100,8 +1100,9 @@
 
         <div class="current-formulas">
           <section class="current-formula" id="current-general" aria-labelledby="general-title">
-            <h4 id="general-title">用一个尺度拉伸曲率</h4>
-            <p><var>t</var> 是势函数收到的标量。令 <var>G</var><sub>j</sub> 为单位尺度下的势函数，<var>s</var><sub>j</sub> &gt; 0 为学习得到的尺度。</p>
+            <h4 id="general-title">用有限节点表示实轴曲率</h4>
+            <p>交互强度由曲率决定。把整个实轴压到有限的样条网格，大激活也有对应位置，尾部曲率可以逐渐衰减。旧五点版的样条把可学习曲率放在固定的 [−4, 4] 内。</p>
+            <p>令 <var>G</var><sub>j</sub> 为单位尺度下的势，<var>t</var> 为它收到的标量。训练用每半轴的平方曲率积分约束曲率总量。横轴拉伸 <var>s</var><sub>j</sub> 倍，曲率幅值要乘以 <var>s</var><sub>j</sub><sup>−1/2</sup>，抵消积分区间的伸长。对曲率沿 <var>t</var> 积分两次，就得到下式中的 <var>s</var><sub>j</sub><sup>3/2</sup>。</p>
             <div class="equations key equation-row">
               <math display="block" aria-label="势函数等于尺度的二分之三次幂乘以单位尺度势函数">
                 <msub><mi>Φ</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
@@ -1115,10 +1116,10 @@
                   <msqrt><msub><mi>s</mi><mi>j</mi></msub></msqrt></mfrac>
               </math>
             </div>
-            <p><var>s</var><sub>j</sub> 拉伸曲率横轴，幅值按其平方根的倒数缩放，平方曲率积分由 <var>G</var><sub>j</sub> 决定。比较实际曲率时，以训练集上 <var>u</var><sub>j</sub>、<var>v</var><sub>j</sub>、<var>u</var><sub>j</sub>+<var>v</var><sub>j</sub> 的合并均方根 <var>r</var><sub>j</sub> 为单位，比较 <var>r</var><sub>j</sub><var>Φ</var><sub>j</sub>″(<var>r</var><sub>j</sub><var>ξ</var>)。</p>
+            <p>构造 <var>G</var><sub>j</sub> 时，把样条势乘以 1 + |<var>x</var>|，其中 <var>x</var> = <var>t</var> / <var>s</var><sub>j</sub>。这个系数抵消坐标变换在二阶导数里产生的样条斜率项，让实轴曲率直接由学到的样条曲率决定。</p>
             <details id="curvin-spline-coordinates">
-              <summary>样条实现</summary>
-              <p>CurvIN 先在归一化坐标 <var>z</var> ∈ [−1, 1] 上用 17 个节点表示曲率 <var>η</var><sub>j</sub>，节点间作线性插值。对曲率积分两次，得到归一化势 <var>B</var><sub>j</sub>，在 0 处的值和斜率都为 0。</p>
+              <summary>样条推导与尺度对照</summary>
+              <p>CurvIN 先在归一化坐标 <var>z</var> ∈ [−1, 1] 上用 17 个节点表示曲率 <var>η</var><sub>j</sub>，节点间作线性插值，两端曲率取零。对曲率积分两次，得到归一化势 <var>B</var><sub>j</sub>，在 0 处的值和斜率都为 0。</p>
               <div class="equations">
                 <math display="block" aria-label="归一化势是从零到 z 对曲率积分两次">
                   <msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo>
@@ -1138,6 +1139,17 @@
                   <msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo>
                 </math>
               </div>
+              <p>令 <var>d</var> = 1 + |<var>x</var>|。每个半轴上 <var>d</var> 是一次函数，且 <var>z</var>′ = 1/<var>d</var><sup>2</sup>。因此 <var>B</var><sub>j</sub>′ 的系数 2<var>d</var>′<var>z</var>′ + <var>d</var><var>z</var>″ 正好为零，二阶导只剩下列一项。</p>
+              <div class="equations">
+                <math display="block" aria-label="单位尺度曲率等于样条曲率除以一加绝对输入的三次幂">
+                  <msubsup><mi>G</mi><mi>j</mi><mo>″</mo></msubsup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo>
+                  <mfrac>
+                    <mrow><msub><mi>η</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow>
+                    <msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><mo>)</mo></mrow><mn>3</mn></msup>
+                  </mfrac>
+                </math>
+              </div>
+              <p>固定 <var>s</var><sub>j</sub> = 1 时，样条已经覆盖实轴。学习 <var>s</var><sub>j</sub> 可以调节各通道的节点密度。为检验这个选择，实验从同一初值出发，只比较尺度是否学习。在四项任务、每项三个配对种子的同宽实验中，固定 <var>s</var><sub>j</sub> = 1 后，Airfoil MSE 从 0.03810 降到 0.03069，Digits 准确率从 98.395% 升到 98.765%，两项乘积的域外 MSE 均值也下降。固定尺度因此是一个简化候选。</p>
             </details>
           </section>
         </div>
