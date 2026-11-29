@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="五点循环 CurvIN 的公式与归档评测，以及当前通用、图像和表格模型的公式、参数、留出结果与消融。">
+  <meta name="description" content="通用 CurvIN 的前向公式、实轴曲率、手算示例和实验结果，以及五点结构归档。">
   <title>CurvIN 怎样用曲率计算交互</title>
   <meta property="og:title" content="CurvIN 怎样用曲率计算交互">
   <meta property="og:type" content="article">
@@ -980,7 +980,6 @@
         <nav class="current-links" aria-label="新版章节导航">
           <a href="#current-forward">一层怎么算</a>
           <a href="#current-curvature">曲率从哪里来</a>
-          <a href="#current-variants">图像版与紧凑版</a>
           <a href="#current-parameters">参数</a>
           <a href="#current-benchmarks">实验结果</a>
           <a href="#current-ablation">消融</a>
@@ -1013,7 +1012,7 @@
               <msub><mi>k</mi><mi>r</mi></msub><msub><mi>u</mi><mrow><mo stretchy="false">(</mo><mi>j</mi><mo>−</mo><mi>r</mi><mo stretchy="false">)</mo><mspace width=".18em"/><mtext>mod</mtext><mspace width=".18em"/><mi>n</mi></mrow></msub>
             </math>
           </div>
-          <p>模 <var>n</var> 让通道索引绕回环内。通用版和表格版都学习全部 <var>n</var> 个偏移，计算时用实数 FFT 实现循环卷积。</p>
+          <p>模 <var>n</var> 让通道索引绕回环内。CurvIN 学习全部 <var>n</var> 个偏移，计算时用实数 FFT 实现循环卷积。</p>
         </div>
 
         <div class="current-step">
@@ -1085,7 +1084,7 @@
           </math>
         </div>
 
-        <p>样条版先在归一化坐标 <var>z</var> ∈ [−1, 1] 上用 17 个节点表示曲率 <var>η</var><sub>j</sub>，节点间作线性插值。对曲率积分两次，得到归一化势 <var>B</var><sub>j</sub>，在 0 处的值和斜率都为 0。</p>
+        <p>CurvIN 先在归一化坐标 <var>z</var> ∈ [−1, 1] 上用 17 个节点表示曲率 <var>η</var><sub>j</sub>，节点间作线性插值。对曲率积分两次，得到归一化势 <var>B</var><sub>j</sub>，在 0 处的值和斜率都为 0。</p>
         <div class="equations">
           <math display="block" aria-label="归一化势是从零到 z 对曲率积分两次">
             <msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo>
@@ -1098,10 +1097,10 @@
 
         <div class="current-formulas">
           <section class="current-formula" id="current-general" aria-labelledby="general-title">
-            <h4 id="general-title">通用版将整个实轴映进样条</h4>
+            <h4 id="general-title">把整个实轴映进样条</h4>
             <p><code>CurvIN</code> 用 <var>s</var><sub>j</sub> 控制压缩速度。任意有限的 <var>t</var> 都落到归一化网格内部。势函数在反变换时乘上尺度因子。</p>
             <div class="equations key equation-row">
-              <math display="block" aria-label="通用版把物理输入压缩到样条坐标">
+              <math display="block" aria-label="把物理输入压缩到样条坐标">
                 <mi>z</mi><mo>=</mo><mfrac><mi>t</mi><mrow><msub><mi>s</mi><mi>j</mi></msub><mo>+</mo><mo stretchy="false">|</mo><mi>t</mi><mo stretchy="false">|</mo></mrow></mfrac>
               </math>
               <math display="block" aria-label="势等于归一化势乘以尺度的平方根和尺度加输入绝对值">
@@ -1120,233 +1119,81 @@
                 <msub><mi>η</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo>
               </math>
             </div>
-            <p class="note">全通道混合去掉了旧情境的模 8 参数绑组和五个固定偏移。通用版首层投影仍按 8 列组织。</p>
-          </section>
-
-          <section class="current-formula" id="current-tabular" aria-labelledby="tabular-title">
-            <h4 id="tabular-title">表格版学习曲率起作用的范围</h4>
-            <p><code>TabularCurvIN</code> 用全连接首层。它把 <var>t</var> 除以 <var>s</var><sub>j</sub>，所以通道 <var>j</var> 的样条覆盖 [−<var>s</var><sub>j</sub>, <var>s</var><sub>j</sub>]。超出该范围后，势函数沿端点的切线继续，物理曲率为零。</p>
-            <div class="equations key">
-              <math display="block" aria-label="表格版的势等于跨度的二分之三次方乘以缩放坐标上的归一化势">
-                <mi>z</mi><mo>=</mo><mfrac><mi>t</mi><msub><mi>s</mi><mi>j</mi></msub></mfrac>
-                <mo>,</mo><mspace width=".6em"/><msub><mi>Φ</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
-                <msubsup><mi>s</mi><mi>j</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msubsup>
-                <msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo>
-              </math>
-            </div>
-            <p>曲率的偶部 <var>E</var><sub>j</sub> 由各通道独立学习，左右镜像时值相同。奇部 <var>O</var> 左右镜像时变号，在同一层共享，各通道只学自己的增益 <var>g</var><sub>j</sub>。</p>
-            <div class="equations equation-row">
-              <math display="block" aria-label="归一化曲率等于通道的偶部加该通道增益乘共享奇部">
-                <msub><mi>η</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo>
-                <msub><mi>E</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo>
-                <mo>+</mo><msub><mi>g</mi><mi>j</mi></msub><mi>O</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo>
-              </math>
-              <math display="block" aria-label="物理曲率等于缩放坐标上的曲率除以跨度的平方根">
-                <msubsup><mi>Φ</mi><mi>j</mi><mo>″</mo></msubsup><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
-                <mfrac>
-                <mrow><msub><mi>η</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow>
-                <msqrt><msub><mi>s</mi><mi>j</mi></msub></msqrt>
-                </mfrac>
-              </math>
-            </div>
-            <p class="note">二阶导数式中，<var>η</var><sub>j</sub>(<var>z</var>) 在 |<var>z</var>| &gt; 1 时取零。</p>
+            <p class="note">全通道混合去掉了旧情境的模 8 参数绑组和五个固定偏移。首层投影按 8 列组织。</p>
           </section>
         </div>
 
-        <h4 class="current-step">同一个尺度，两种坐标</h4>
-        <p>令两版的 <var>s</var><sub>j</sub> 都等于 2。取 <var>t</var> = 6 时，通用版在网格内的 0.75 处取值，表格版的坐标为 3，已经使用切线外推。</p>
+        <h4 class="current-step">尺度如何改变位置</h4>
+        <p>把学习尺度暂取为 2。输入 6 映到 0.75，输入 −6 映到 −0.75，所以任意有限输入都在样条坐标的两端点之间。</p>
         <div class="current-scroll" role="region" tabindex="0" aria-labelledby="coordinate-caption">
           <table class="rank-table">
-            <caption id="coordinate-caption">尺度为 2 时，输入 <var>t</var> 对应的样条坐标 <var>z</var></caption>
-            <thead><tr><th scope="col">输入 <var>t</var></th><th scope="col">通用版</th><th scope="col">表格版</th></tr></thead>
+            <caption id="coordinate-caption">尺度为 2 时，试算输入与归一化坐标</caption>
+            <thead><tr><th scope="col">物理输入 <var>t</var></th><th scope="col">样条坐标 <var>z</var></th></tr></thead>
             <tbody>
-              <tr><th scope="row">−6</th><td>−0.75</td><td>−3</td></tr>
-              <tr><th scope="row">−2</th><td>−0.5</td><td>−1</td></tr>
-              <tr><th scope="row">0</th><td>0</td><td>0</td></tr>
-              <tr><th scope="row">2</th><td>0.5</td><td>1</td></tr>
-              <tr><th scope="row">6</th><td>0.75</td><td>3</td></tr>
+              <tr><th scope="row">−6</th><td>−0.75</td></tr>
+              <tr><th scope="row">−2</th><td>−0.5</td></tr>
+              <tr><th scope="row">0</th><td>0</td></tr>
+              <tr><th scope="row">2</th><td>0.5</td></tr>
+              <tr><th scope="row">6</th><td>0.75</td></tr>
             </tbody>
           </table>
-        </div>
-      </section>
-
-      <section class="current-block current-prose" id="current-variants" aria-labelledby="variants-title">
-        <h3 id="variants-title">图像版按像素配对，紧凑版按投影通道配对</h3>
-        <div class="current-formulas">
-          <section class="current-formula" id="current-image" aria-labelledby="image-title">
-            <h4 id="image-title">一个像素块中的两路信号</h4>
-            <p><code>SpatialCurvIN</code> 和 <code>LocalSpatialCurvIN</code> 都把图像切成不重叠的 2 × 2 像素块，奇数边长补零。设输入图像有 <var>c</var> 个通道，把第 <var>p</var> 块的 4<var>c</var> 个像素分量投影成 4<var>c</var> 个通道，再将前后两半一一配对。共享版的各块共用投影，独立位置版每块有自己的投影。</p>
-            <div class="equations equation-row">
-              <math display="block" aria-label="图像块投影后得到四倍输入通道数个输出">
-                <msub><mi>z</mi><mi>p</mi></msub><mo>=</mo>
-                <msub><mi>W</mi><mi>p</mi></msub><msub><mi>x</mi><mi>p</mi></msub><mo>+</mo><msub><mi>b</mi><mi>p</mi></msub>
-              </math>
-              <math display="block" aria-label="第一半第 j 个通道与第二半第 j 个通道配对">
-                <mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo>
-                <mo stretchy="false">(</mo><msub><mi>z</mi><mrow><mi>p</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>,</mo>
-                <msub><mi>z</mi><mrow><mi>p</mi><mo>,</mo><mi>j</mi><mo>+</mo><mn>2</mn><mi>c</mi></mrow></msub><mo stretchy="false">)</mo>
-              </math>
-            </div>
-            <p>图像首层的 <var>u</var> 和 <var>v</var> 是这一对投影通道。用同一条实轴样条算一份交互，再分别加给两路的 SiLU 响应。同一通道对的样条跨像素块共享。记 <var>S</var>(<var>t</var>) = <var>t</var> / (1 + e<sup>−<var>t</var></sup>)。</p>
-            <div class="equations key equation-row">
-              <math display="block" aria-label="配对的两条输入形成同一个柯西差分">
-                <mi>Δ</mi><mo>=</mo><msub><mi>C</mi><mi>Φ</mi></msub><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo>
-              </math>
-              <math display="block" aria-label="两个 SiLU 响应都加上这份柯西差分">
-                <mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo>+</mo><mi>Δ</mi><mo>,</mo>
-                <mi>S</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>+</mo><mi>Δ</mi><mo stretchy="false">)</mo>
-              </math>
-            </div>
-            <p>展平所有像素块后，后两层各自做全连接投影。每对通道取均值 <var>m</var> = (<var>u</var> + <var>v</var>)/2 与半差 <var>d</var> = (<var>u</var> − <var>v</var>)/2。两路端点共用修正量 <var>Ψ</var>(<var>m</var>) − <var>Ψ</var>(<var>d</var>)。<var>Ψ</var> 由一个平滑根式和一个余弦项组成。</p>
-            <div class="equations">
-              <div class="equation-row">
-                <math display="block" aria-label="平滑根式随尺度和输入变化">
-                  <msub><mi>R</mi><mi>λ</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
-                  <mfrac><msup><mi>t</mi><mn>2</mn></msup>
-                  <mrow><msqrt><mn>1</mn><mo>+</mo><msup><mrow><mo stretchy="false">(</mo><mi>λ</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></msqrt><mo>+</mo><mn>1</mn></mrow></mfrac>
-                </math>
-                <math display="block" aria-label="解析势由平滑根式和可学习频率的余弦部分组成">
-                  <mi>Ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
-                  <mi>a</mi><msub><mi>R</mi><mi>λ</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo>
-                  <mo>+</mo><mfrac><mi>b</mi><mi>ω</mi></mfrac>
-                  <mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo>
-                </math>
-              </div>
-              <math display="block" aria-label="解析配对输出等于端点，加端点势，加均值势减半差势">
-                <mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>t</mi><mo>+</mo>
-                <mi>Ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mi>Ψ</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo><mo>−</mo><mi>Ψ</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo>
-              </math>
-            </div>
-            <p class="note">上式的 <var>t</var> 分别取 <var>u</var>、<var>v</var>。每个解析层共享四个学习标量 <var>a</var>、<var>b</var>、<var>λ</var> 和对数频率。</p>
-          </section>
-
-          <section class="current-formula" id="current-compact" aria-labelledby="compact-title">
-            <h4 id="compact-title">紧凑版直接用端点差</h4>
-            <p><code>CompactCurvIN</code> 把投影通道的前后两半配对。向另一个端点走的距离分别是 <var>v</var> − <var>u</var> 和 <var>u</var> − <var>v</var>，这两个差值作为情境。每层共用一条只含两个学习标量 <var>a</var>、<var>b</var> 的解析势。</p>
-            <div class="equations">
-              <div class="equation-row">
-                <math display="block" aria-label="紧凑版的平滑二次项">
-                  <msub><mi>Q</mi><mi>a</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
-                  <mfrac><mrow><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></mrow>
-                  <mrow><msqrt><mn>1</mn><mo>+</mo><msup><mrow><mo stretchy="false">(</mo><mi>a</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></msqrt><mo>+</mo><mn>1</mn></mrow></mfrac>
-                </math>
-                <math display="block" aria-label="紧凑版的势是平滑二次项加锚定的 SiLU">
-                  <mi>Ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>Q</mi><mi>a</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo>
-                  <mo>+</mo><mi>b</mi><mo stretchy="false">[</mo><mi>S</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo>
-                  <mfrac><mi>t</mi><mn>2</mn></mfrac><mo stretchy="false">]</mo>
-                </math>
-              </div>
-              <math display="block" aria-label="第一路 SiLU 响应加上端点到另一个端点的柯西差分">
-                <msub><mi>h</mi><mi>u</mi></msub><mo>=</mo><mi>S</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo>+</mo>
-                <msub><mi>C</mi><mi>Ψ</mi></msub><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo stretchy="false">)</mo>
-              </math>
-              <math display="block" aria-label="第二路交换两个端点的位置">
-                <msub><mi>h</mi><mi>v</mi></msub><mo>=</mo><mi>S</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>+</mo>
-                <msub><mi>C</mi><mi>Ψ</mi></msub><mo stretchy="false">(</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo>−</mo><mi>v</mi><mo stretchy="false">)</mo>
-              </math>
-            </div>
-            <p>第一式中的 <var>u</var> + (<var>v</var> − <var>u</var>) 正好落到另一个端点 <var>v</var>。第二式交换两端点。层宽为奇数时，最后一个未配对通道使用 SiLU。</p>
-          </section>
         </div>
       </section>
 
       <section class="current-block" id="current-parameters" aria-labelledby="parameters-title">
-        <h3 id="parameters-title">结构与参数对比</h3>
+        <h3 id="parameters-title">结构与参数</h3>
         <div class="current-scroll" role="region" tabindex="0" aria-labelledby="architecture-caption">
-          <table class="rank-table current-architecture">
-            <caption id="architecture-caption">交互参数含情境与势函数，整网还包括各层投影与读出</caption>
-            <thead>
-              <tr><th scope="col">模型</th><th scope="col">首层投影</th><th scope="col">情境或配对</th><th scope="col">可训练交互参数</th><th scope="col">训练配方</th></tr>
-            </thead>
+          <table class="rank-table">
+            <caption id="architecture-caption">CurvIN 的投影、情境、曲率与读出</caption>
+            <thead><tr><th scope="col">部件</th><th scope="col">结构</th><th scope="col">可学习参数</th></tr></thead>
             <tbody>
-              <tr><th scope="row">五点 PyTorch</th><td>8 列输入块</td><td>五个固定偏移，模 8 绑组</td><td>每层 15<var>n</var> + 6 min(<var>n</var>, 8)</td><td><code>--compare</code> 对照</td></tr>
-              <tr><th scope="row"><code>CurvIN</code></th><td>8 列输入块</td><td>全通道循环混合</td><td>每层 18<var>n</var></td><td><code>adaptive</code></td></tr>
-              <tr><th scope="row"><code>TabularCurvIN</code></th><td>全连接</td><td>全通道循环混合</td><td>每层 12<var>n</var> + 7</td><td><code>tabular</code></td></tr>
-              <tr><th scope="row"><code>SpatialCurvIN</code></th><td>各像素块共用投影</td><td>块内配对，后两层解析配对</td><td>首层 32<var>c</var>，后两层各 4 个</td><td><code>spatial</code></td></tr>
-              <tr><th scope="row"><code>LocalSpatialCurvIN</code></th><td>每个像素块独立投影</td><td>块内配对，后两层解析配对</td><td>首层 32<var>c</var>，后两层各 4 个</td><td><code>spatial-local</code></td></tr>
-              <tr><th scope="row"><code>CompactCurvIN</code></th><td>8 列输入块</td><td>两端点互作情境</td><td>每个成对交互层 2 个</td><td><code>compact</code></td></tr>
+              <tr><th scope="row">第一层投影</th><td>按 8 列分块的仿射投影</td><td>每块的实际权重与偏置</td></tr>
+              <tr><th scope="row">第二、三层投影</th><td>全连接仿射投影</td><td>各层权重矩阵与偏置</td></tr>
+              <tr><th scope="row">循环情境</th><td>学习全部 <var>n</var> 个相对位移</td><td>每层 2<var>n</var></td></tr>
+              <tr><th scope="row">实轴曲率</th><td>每通道 15 个内点曲率及一个正尺度</td><td>每层 16<var>n</var></td></tr>
+              <tr><th scope="row">读出</th><td>从最后一层到目标维数的线性映射</td><td>读出权重矩阵与偏置</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="note"><var>n</var> 是隐藏层宽度，<var>c</var> 是图像输入通道数。没有通道对的解析层有 0 个交互参数。令 <var>P</var> 为像素块数，共享版首层投影有 4<var>c</var>(4<var>c</var> + 1) 个参数，独立位置版为其 <var>P</var> 倍。</p>
+        <p class="note"><var>n</var> 是当前隐藏层宽度。该层情境与曲率共用 18<var>n</var> 个交互参数，整网参数还包括投影与读出。训练入口的配方名为 <code>adaptive</code>。</p>
       </section>
 
       <section class="current-block" id="current-benchmarks" aria-labelledby="current-results-title">
-        <h3 id="current-results-title">留出结果与速度</h3>
-        <p class="note">五点版与全通道样条分别指 <code>CyclicCurvIN</code> 和通用 <code>CurvIN</code>。粗体标出同一任务的最高准确率或最低 MSE。</p>
-        <div class="current-scroll" role="region" tabindex="0" aria-labelledby="image-caption">
+        <h3 id="current-results-title">等参数预算实验</h3>
+        <p>CurvIN 与归档五点模型共用数据划分、训练设置和种子，对齐目标参数预算。表中的成绩是三个种子的测试均值。</p>
+        <div class="current-scroll" role="region" tabindex="0" aria-labelledby="budget-caption">
           <table class="rank-table">
-            <caption id="image-caption">图像分类，每项五个训练种子的测试准确率</caption>
-            <thead>
-              <tr><th scope="col">任务</th><th scope="col">独立位置</th><th scope="col">共享投影</th><th scope="col">五点版</th><th scope="col">全通道样条</th><th scope="col">参数 · 独立 / 五点</th><th scope="col">编译单步 ms · 独立 / 五点</th><th scope="col">单步加速</th></tr>
-            </thead>
+            <caption id="budget-caption">基础预算为 16,384 个目标参数，准确率越高越好，MSE 越低越好</caption>
+            <thead><tr><th scope="col">任务与指标</th><th scope="col">五点版对照</th><th scope="col">CurvIN</th></tr></thead>
             <tbody>
-              <tr><th scope="row">CIFAR-10</th><td>57.476%</td><td><strong>57.646%</strong></td><td>56.372%</td><td>56.138%</td><td>355,167 / 391,969</td><td>0.599 / 1.075</td><td>1.80×</td></tr>
-              <tr><th scope="row">CIFAR-100</th><td><strong>28.026%</strong></td><td>27.604%</td><td>27.160%</td><td>27.108%</td><td>357,427 / 394,169</td><td>0.579 / 1.092</td><td>1.88×</td></tr>
-              <tr><th scope="row">MNIST</th><td>98.314%</td><td>98.116%</td><td><strong>98.318%</strong></td><td>98.260%</td><td>80,791 / 98,401</td><td>0.831 / 1.033</td><td>1.24×</td></tr>
+              <tr><th scope="row">Digits 准确率</th><td>99.26%</td><td>98.89%</td></tr>
+              <tr><th scope="row">Letter 准确率</th><td>97.06%</td><td>96.96%</td></tr>
+              <tr><th scope="row">Airfoil 标准化 MSE</th><td>0.03425</td><td>0.03242</td></tr>
+              <tr><th scope="row">二元乘积域内 MSE</th><td>6.89e-9</td><td>5.85e-8</td></tr>
+              <tr><th scope="row">二元乘积域外 MSE</th><td>0.02363</td><td>0.00960</td></tr>
+              <tr><th scope="row">四元乘积域内 MSE</th><td>2.00e-7</td><td>2.82e-7</td></tr>
+              <tr><th scope="row">四元乘积域外 MSE</th><td>0.68000</td><td>0.76351</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="note">各任务对齐后两层宽度。独立位置版在两项 CIFAR 上对五点版均为五胜，三项平均准确率增加 0.655 个百分点。计时在 RTX 4080 SUPER 上用 FP32、批大小 256 测量编译后的稳态训练更新。</p>
-
-        <div class="current-scroll" role="region" tabindex="0" aria-labelledby="tabular-caption">
-          <table class="rank-table">
-            <caption id="tabular-caption">真实回归，按两套留出划分和各三个训练种子汇总的测试 MSE</caption>
-            <thead>
-              <tr><th scope="col">任务</th><th scope="col">学习跨度</th><th scope="col">五点版</th><th scope="col">全通道样条</th><th scope="col">参数 · 新 / 五点</th><th scope="col">整轮 Eager 加速</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Airfoil</th><td>0.031054</td><td><strong>0.029154</strong></td><td>0.030814</td><td>15,630 / 16,455</td><td>1.22×</td></tr>
-              <tr><th scope="row">California Housing</th><td><strong>0.193938</strong></td><td>0.199659</td><td>0.197722</td><td>15,610 / 16,429</td><td>1.22×</td></tr>
-              <tr><th scope="row">Diabetes</th><td>0.493024</td><td>0.526692</td><td><strong>0.485452</strong></td><td>16,030 / 16,455</td><td>1.26×</td></tr>
-              <tr><th scope="row">Wine</th><td>0.634188</td><td>0.657731</td><td><strong>0.632859</strong></td><td>16,110 / 16,495</td><td>1.25×</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">MSE 使用重解前的优化器读出。相对五点版，四项几何平均 MSE 降低 1.70%，Airfoil 单项升高 6.5%。整轮加速按配对中位数计算，跨任务为 1.24×。编译后 Airfoil 和 Wine 的批 256 单步约慢 33%。</p>
-
-        <details>
-          <summary>共享图像版的等参数预算复验</summary>
-          <div class="current-scroll" role="region" tabindex="0" aria-labelledby="budget-caption">
-            <table class="rank-table">
-              <caption id="budget-caption">使用标准训练入口，三种子平均，实际参数在目标预算的 1% 内</caption>
-              <thead><tr><th scope="col">任务</th><th scope="col">共享版参数</th><th scope="col">共享版</th><th scope="col">五点版</th><th scope="col">整轮训练加速</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">CIFAR-10</th><td>394,731</td><td>58.620%</td><td>56.013%</td><td>2.43×</td></tr>
-                <tr><th scope="row">CIFAR-100</th><td>392,227</td><td>27.710%</td><td>27.097%</td><td>2.44×</td></tr>
-                <tr><th scope="row">MNIST</th><td>98,715</td><td>97.910%</td><td>98.207%</td><td>2.10×</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
       </section>
 
       <section class="current-block" id="current-ablation" aria-labelledby="current-ablation-title">
-        <h3 id="current-ablation-title">消融实验</h3>
-        <div class="current-scroll" role="region" tabindex="0" aria-labelledby="image-ablation-caption">
+        <h3 id="current-ablation-title">同宽消融</h3>
+        <p>两项结构改动分别加入五点模型。每组对齐隐藏层宽度和投影初值，使用相同的训练种子。</p>
+        <div class="current-scroll" role="region" tabindex="0" aria-labelledby="curvin-ablation-caption">
           <table class="rank-table">
-            <caption id="image-ablation-caption">相同独立位置投影，只替换首层交互，每项三个种子</caption>
-            <thead><tr><th scope="col">任务</th><th scope="col">成对曲率</th><th scope="col">SiLU</th><th scope="col">曲率版差值（百分点）</th></tr></thead>
+            <caption id="curvin-ablation-caption">固定隐藏层宽度，只改变情境、曲率或两者</caption>
+            <thead><tr><th scope="col">任务与指标</th><th scope="col">五点版对照</th><th scope="col">只换全通道情境</th><th scope="col">只换实轴曲率</th><th scope="col">CurvIN</th></tr></thead>
             <tbody>
-              <tr><th scope="row">CIFAR-10</th><td>57.757%</td><td>56.373%</td><td>+1.383</td></tr>
-              <tr><th scope="row">CIFAR-100</th><td>27.603%</td><td>27.203%</td><td>+0.400</td></tr>
-              <tr><th scope="row">MNIST</th><td>98.217%</td><td>98.327%</td><td>−0.110</td></tr>
+              <tr><th scope="row">Digits 准确率</th><td>99.14%</td><td>98.27%</td><td>98.27%</td><td>98.02%</td></tr>
+              <tr><th scope="row">二元乘积域内 MSE</th><td>8.51e-9</td><td>9.79e-9</td><td>6.08e-8</td><td>7.84e-8</td></tr>
+              <tr><th scope="row">二元乘积域外 MSE</th><td>0.00780</td><td>0.02452</td><td>0.02115</td><td>0.01411</td></tr>
+              <tr><th scope="row">四元乘积域内 MSE</th><td>1.48e-7</td><td>1.68e-7</td><td>1.50e-7</td><td>2.86e-7</td></tr>
+              <tr><th scope="row">四元乘积域外 MSE</th><td>0.62177</td><td>0.79289</td><td>0.59063</td><td>0.75844</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="current-scroll" role="region" tabindex="0" aria-labelledby="tabular-ablation-caption">
-          <table class="rank-table">
-            <caption id="tabular-ablation-caption">相同表格首层与情境，只更换曲率坐标或冻结跨度</caption>
-            <thead><tr><th scope="col">任务</th><th scope="col">学习跨度</th><th scope="col">固定跨度</th><th scope="col">实轴压缩</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Airfoil</th><td>0.031054</td><td>0.032476</td><td>0.033169</td></tr>
-              <tr><th scope="row">California Housing</th><td>0.193938</td><td>0.193877</td><td>0.198968</td></tr>
-              <tr><th scope="row">Diabetes</th><td>0.493024</td><td>0.503505</td><td>0.485760</td></tr>
-              <tr><th scope="row">Wine</th><td>0.634188</td><td>0.634055</td><td>0.633548</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">学习跨度相对冻结跨度的几何平均 MSE 降低 1.62%，相对实轴压缩降低 1.87%。</p>
       </section>
     </section>
 
