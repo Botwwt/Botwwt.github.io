@@ -1098,59 +1098,48 @@
           </math>
         </div>
 
-        <p>CurvIN 先在归一化坐标 <var>z</var> ∈ [−1, 1] 上用 17 个节点表示曲率 <var>η</var><sub>j</sub>，节点间作线性插值。对曲率积分两次，得到归一化势 <var>B</var><sub>j</sub>，在 0 处的值和斜率都为 0。</p>
-        <div class="equations">
-          <math display="block" aria-label="归一化势是从零到 z 对曲率积分两次">
-            <msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo>
-            <msubsup><mo>∫</mo><mn>0</mn><mi>z</mi></msubsup>
-            <mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo>
-            <msub><mi>η</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width=".16em"/><mi mathvariant="normal">d</mi><mi>t</mi>
-          </math>
-        </div>
-        <p>下面的 <var>t</var> 是势函数这一次收到的标量，例如 <var>u</var><sub>j</sub> + <var>v</var><sub>j</sub>。下标 <var>j</var> 指通道，正尺度 <var>s</var><sub>j</sub> 由学习参数取指数得到。</p>
-
         <div class="current-formulas">
           <section class="current-formula" id="current-general" aria-labelledby="general-title">
-            <h4 id="general-title">把整个实轴映进样条</h4>
-            <p><code>CurvIN</code> 用 <var>s</var><sub>j</sub> 控制压缩速度。任意有限的 <var>t</var> 都落到归一化网格内部。势函数在反变换时乘上尺度因子。</p>
+            <h4 id="general-title">用一个尺度拉伸曲率</h4>
+            <p><var>t</var> 是势函数收到的标量。令 <var>G</var><sub>j</sub> 为单位尺度下的势函数，<var>s</var><sub>j</sub> &gt; 0 为学习得到的尺度。</p>
             <div class="equations key equation-row">
-              <math display="block" aria-label="把物理输入压缩到样条坐标">
-                <mi>z</mi><mo>=</mo><mfrac><mi>t</mi><mrow><msub><mi>s</mi><mi>j</mi></msub><mo>+</mo><mo stretchy="false">|</mo><mi>t</mi><mo stretchy="false">|</mo></mrow></mfrac>
-              </math>
-              <math display="block" aria-label="势等于归一化势乘以尺度的平方根和尺度加输入绝对值">
+              <math display="block" aria-label="势函数等于尺度的二分之三次幂乘以单位尺度势函数">
                 <msub><mi>Φ</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
-                <msqrt><msub><mi>s</mi><mi>j</mi></msub></msqrt>
-                <mo stretchy="false">(</mo><msub><mi>s</mi><mi>j</mi></msub><mo>+</mo><mo stretchy="false">|</mo><mi>t</mi><mo stretchy="false">|</mo><mo stretchy="false">)</mo>
-                <msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo>
+                <msubsup><mi>s</mi><mi>j</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msubsup>
+                <msub><mi>G</mi><mi>j</mi></msub><mo>(</mo><mfrac><mi>t</mi><msub><mi>s</mi><mi>j</mi></msub></mfrac><mo>)</mo>
               </math>
-            </div>
-            <p>实际的物理曲率还要乘以下式中的衰减因子，离原点越远，这个因子越小。</p>
-            <div class="equations">
-              <math display="block" aria-label="物理曲率等于归一化曲率乘尺度的二分之五次方，再除以尺度与输入绝对值之和的三次方">
+              <math display="block" aria-label="曲率等于单位尺度曲率除以尺度的平方根">
                 <msubsup><mi>Φ</mi><mi>j</mi><mo>″</mo></msubsup><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
-                <mfrac><msubsup><mi>s</mi><mi>j</mi><mrow><mn>5</mn><mo>/</mo><mn>2</mn></mrow></msubsup>
-                <msup><mrow><mo stretchy="false">(</mo><msub><mi>s</mi><mi>j</mi></msub><mo>+</mo><mo stretchy="false">|</mo><mi>t</mi><mo stretchy="false">|</mo><mo stretchy="false">)</mo></mrow><mn>3</mn></msup></mfrac>
-                <msub><mi>η</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo>
+                <mfrac><mrow><msubsup><mi>G</mi><mi>j</mi><mo>″</mo></msubsup><mo>(</mo>
+                  <mfrac><mi>t</mi><msub><mi>s</mi><mi>j</mi></msub></mfrac><mo>)</mo></mrow>
+                  <msqrt><msub><mi>s</mi><mi>j</mi></msub></msqrt></mfrac>
               </math>
             </div>
-            <p class="note">全通道混合去掉了旧情境的模 8 参数绑组和五个固定偏移。首层投影按 8 列组织。</p>
+            <p><var>s</var><sub>j</sub> 拉伸曲率横轴，幅值按其平方根的倒数缩放，平方曲率积分由 <var>G</var><sub>j</sub> 决定。比较实际曲率时，以训练集上 <var>u</var><sub>j</sub>、<var>v</var><sub>j</sub>、<var>u</var><sub>j</sub>+<var>v</var><sub>j</sub> 的合并均方根 <var>r</var><sub>j</sub> 为单位，比较 <var>r</var><sub>j</sub><var>Φ</var><sub>j</sub>″(<var>r</var><sub>j</sub><var>ξ</var>)。</p>
+            <details id="curvin-spline-coordinates">
+              <summary>样条实现</summary>
+              <p>CurvIN 先在归一化坐标 <var>z</var> ∈ [−1, 1] 上用 17 个节点表示曲率 <var>η</var><sub>j</sub>，节点间作线性插值。对曲率积分两次，得到归一化势 <var>B</var><sub>j</sub>，在 0 处的值和斜率都为 0。</p>
+              <div class="equations">
+                <math display="block" aria-label="归一化势是从零到 z 对曲率积分两次">
+                  <msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo>
+                  <msubsup><mo>∫</mo><mn>0</mn><mi>z</mi></msubsup>
+                  <mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo>
+                  <msub><mi>η</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width=".16em"/><mi mathvariant="normal">d</mi><mi>t</mi>
+                </math>
+              </div>
+              <p>令 <var>x</var> = <var>t</var> / <var>s</var><sub>j</sub>。把整个实轴压到样条内部，再从 <var>B</var><sub>j</sub> 计算单位尺度势。</p>
+              <div class="equations equation-row">
+                <math display="block" aria-label="样条坐标等于单位尺度输入除以一加其绝对值">
+                  <mi>z</mi><mo>=</mo><mfrac><mi>x</mi><mrow><mn>1</mn><mo>+</mo><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow></mfrac>
+                </math>
+                <math display="block" aria-label="单位尺度势等于一加输入绝对值，再乘以归一化样条势">
+                  <msub><mi>G</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo>
+                  <mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><mo stretchy="false">)</mo>
+                  <msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo>
+                </math>
+              </div>
+            </details>
           </section>
-        </div>
-
-        <h4 class="current-step">尺度如何改变位置</h4>
-        <p>把学习尺度暂取为 2。输入 6 映到 0.75，输入 −6 映到 −0.75，所以任意有限输入都在样条坐标的两端点之间。</p>
-        <div class="current-scroll" role="region" tabindex="0" aria-labelledby="coordinate-caption">
-          <table class="rank-table">
-            <caption id="coordinate-caption">尺度为 2 时，试算输入与归一化坐标</caption>
-            <thead><tr><th scope="col">物理输入 <var>t</var></th><th scope="col">样条坐标 <var>z</var></th></tr></thead>
-            <tbody>
-              <tr><th scope="row">−6</th><td>−0.75</td></tr>
-              <tr><th scope="row">−2</th><td>−0.5</td></tr>
-              <tr><th scope="row">0</th><td>0</td></tr>
-              <tr><th scope="row">2</th><td>0.5</td></tr>
-              <tr><th scope="row">6</th><td>0.75</td></tr>
-            </tbody>
-          </table>
         </div>
       </section>
 
