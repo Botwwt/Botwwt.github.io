@@ -1110,7 +1110,7 @@
                 <msub><mi>η</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo>
               </math>
             </div>
-            <p>三次因子来自分式变换，为正且随 |<var>t</var>| 增大而减小，因此保留样条曲率的正负和零点。正尺度 <var>s</var><sub>j</sub> 调整节点间距，幅值乘 <var>s</var><sub>j</sub><sup>−1/2</sup> 让横轴伸缩前后每侧的平方曲率积分保持不变。从原点积分两次得到势函数 <var>Φ</var><sub>j</sub>。</p>
+            <p>三次方由链式法则推出，坐标导数平方后分母是四次，乘回一次分母就剩三次，同时消去样条势的斜率项，直接把分式换成中心化 Sigmoid 会留下该项。要保持伸缩前后每个半轴的平方曲率积分，横轴乘正尺度 <var>s</var><sub>j</sub> 时，曲率幅值须乘 <var>s</var><sub>j</sub><sup>−1/2</sup>，使幅值的平方恰好抵消积分微元的伸缩。</p>
             <details id="curvin-spline-coordinates">
               <summary>样条推导与尺度对照</summary>
               <p>CurvIN 先在归一化坐标 <var>z</var> ∈ [−1, 1] 上用 17 个节点表示曲率 <var>η</var><sub>j</sub>，节点间作线性插值，两端曲率取零。对曲率积分两次，得到归一化势 <var>B</var><sub>j</sub>，在 0 处的值和斜率都为 0。</p>
