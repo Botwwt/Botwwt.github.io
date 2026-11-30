@@ -1101,9 +1101,8 @@
         <div class="current-formulas">
           <section class="current-formula" id="current-general" aria-labelledby="general-title">
             <h4 id="general-title">用有限节点表示实轴曲率</h4>
-            <p>设 <var>x</var> = <var>t</var> / <var>s</var><sub>j</sub>，其中 <var>s</var><sub>j</sub> &gt; 0 是通道尺度。用 <var>z</var> = <var>x</var> / (1 + |<var>x</var>|) 把实轴映到 (−1, 1)，就可以在有限网格上学习曲率。</p>
-            <p>样条势 <var>B</var><sub>j</sub> 的二阶导表示网格上的曲率。把坐标映射的分母乘回样条势，得到 <var>G</var><sub>j</sub>(<var>x</var>) = (1 + |<var>x</var>|)<var>B</var><sub>j</sub>(<var>z</var>)。求二阶导时只剩样条曲率乘一个正因子，因此换到实轴后仍可直接读出曲率的正负和零点。</p>
-            <p>训练在每个半轴上限制曲率平方的积分。对同一条曲线，横轴乘 <var>s</var><sub>j</sub>，曲率幅值乘 <var>s</var><sub>j</sub><sup>−1/2</sup>，积分就保持相同。沿 <var>t</var> 积分两次，势函数的系数就是 <var>s</var><sub>j</sub><sup>3/2</sup>。</p>
+            <p>令 <var>x</var> = <var>t</var> / <var>s</var><sub>j</sub>，用 <var>z</var> = <var>x</var> / (1 + |<var>x</var>|) 把实轴映入样条网格 (−1, 1)。把分母乘回样条势，得到 <var>G</var><sub>j</sub>(<var>x</var>) = (1 + |<var>x</var>|)<var>B</var><sub>j</sub>(<var>z</var>)。求二阶导时只剩 <var>B</var><sub>j</sub>″(<var>z</var>) / (1 + |<var>x</var>|)<sup>3</sup>，样条曲率的正负与零点就能直接对应到实轴。</p>
+            <p>正尺度 <var>s</var><sub>j</sub> 调整实轴上的节点间距。为使平方曲率约束与尺度无关，横轴乘 <var>s</var><sub>j</sub> 时，曲率幅值乘 <var>s</var><sub>j</sub><sup>−1/2</sup>，使每个半轴的积分保持不变。沿 <var>t</var> 积分两次，势函数的系数为 <var>s</var><sub>j</sub><sup>3/2</sup>。</p>
             <div class="equations key equation-row">
               <math display="block" aria-label="势函数等于尺度的二分之三次幂乘以单位尺度势函数">
                 <msub><mi>Φ</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
@@ -1117,7 +1116,6 @@
                   <msqrt><msub><mi>s</mi><mi>j</mi></msub></msqrt></mfrac>
               </math>
             </div>
-            <p>固定 <var>s</var><sub>j</sub> = 1 也能覆盖实轴。学习尺度可以调整每个通道在输入坐标中的节点间距。</p>
             <details id="curvin-spline-coordinates">
               <summary>样条推导与尺度对照</summary>
               <p>CurvIN 先在归一化坐标 <var>z</var> ∈ [−1, 1] 上用 17 个节点表示曲率 <var>η</var><sub>j</sub>，节点间作线性插值，两端曲率取零。对曲率积分两次，得到归一化势 <var>B</var><sub>j</sub>，在 0 处的值和斜率都为 0。</p>
