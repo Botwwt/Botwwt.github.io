@@ -1101,21 +1101,16 @@
         <div class="current-formulas">
           <section class="current-formula" id="current-general" aria-labelledby="general-title">
             <h4 id="general-title">用有限节点表示实轴曲率</h4>
-            <p>令 <var>x</var> = <var>t</var> / <var>s</var><sub>j</sub>，用 <var>z</var> = <var>x</var> / (1 + |<var>x</var>|) 把实轴映入样条网格 (−1, 1)。把分母乘回样条势，得到 <var>G</var><sub>j</sub>(<var>x</var>) = (1 + |<var>x</var>|)<var>B</var><sub>j</sub>(<var>z</var>)。求二阶导时只剩 <var>B</var><sub>j</sub>″(<var>z</var>) / (1 + |<var>x</var>|)<sup>3</sup>，样条曲率的正负与零点就能直接对应到实轴。</p>
-            <p>正尺度 <var>s</var><sub>j</sub> 调整实轴上的节点间距。为使平方曲率约束与尺度无关，横轴乘 <var>s</var><sub>j</sub> 时，曲率幅值乘 <var>s</var><sub>j</sub><sup>−1/2</sup>，使每个半轴的积分保持不变。沿 <var>t</var> 积分两次，势函数的系数为 <var>s</var><sub>j</sub><sup>3/2</sup>。</p>
-            <div class="equations key equation-row">
-              <math display="block" aria-label="势函数等于尺度的二分之三次幂乘以单位尺度势函数">
-                <msub><mi>Φ</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
-                <msubsup><mi>s</mi><mi>j</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msubsup>
-                <msub><mi>G</mi><mi>j</mi></msub><mo>(</mo><mfrac><mi>t</mi><msub><mi>s</mi><mi>j</mi></msub></mfrac><mo>)</mo>
-              </math>
-              <math display="block" aria-label="曲率等于单位尺度曲率除以尺度的平方根">
+            <p>样条 <var>η</var><sub>j</sub> 学习曲率的形状。用 <var>z</var> = <var>t</var> / (<var>s</var><sub>j</sub> + |<var>t</var>|) 把实轴映到有限坐标 (−1, 1)，得到实际交互曲率</p>
+            <div class="equations key">
+              <math display="block" aria-label="实际曲率等于尺度的负二分之一次幂乘以一减 z 的绝对值的三次幂，再乘样条曲率">
                 <msubsup><mi>Φ</mi><mi>j</mi><mo>″</mo></msubsup><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
-                <mfrac><mrow><msubsup><mi>G</mi><mi>j</mi><mo>″</mo></msubsup><mo>(</mo>
-                  <mfrac><mi>t</mi><msub><mi>s</mi><mi>j</mi></msub></mfrac><mo>)</mo></mrow>
-                  <msqrt><msub><mi>s</mi><mi>j</mi></msub></msqrt></mfrac>
+                <msubsup><mi>s</mi><mi>j</mi><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msubsup>
+                <msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mo stretchy="false">|</mo><mi>z</mi><mo stretchy="false">|</mo><mo>)</mo></mrow><mn>3</mn></msup>
+                <msub><mi>η</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo>
               </math>
             </div>
+            <p>三次因子来自分式变换，为正且随 |<var>t</var>| 增大而减小，因此保留样条曲率的正负和零点。正尺度 <var>s</var><sub>j</sub> 调整节点间距，幅值乘 <var>s</var><sub>j</sub><sup>−1/2</sup> 让横轴伸缩前后每侧的平方曲率积分保持不变。从原点积分两次得到势函数 <var>Φ</var><sub>j</sub>。</p>
             <details id="curvin-spline-coordinates">
               <summary>样条推导与尺度对照</summary>
               <p>CurvIN 先在归一化坐标 <var>z</var> ∈ [−1, 1] 上用 17 个节点表示曲率 <var>η</var><sub>j</sub>，节点间作线性插值，两端曲率取零。对曲率积分两次，得到归一化势 <var>B</var><sub>j</sub>，在 0 处的值和斜率都为 0。</p>
@@ -1123,21 +1118,21 @@
                 <math display="block" aria-label="归一化势是从零到 z 对曲率积分两次">
                   <msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo>
                   <msubsup><mo>∫</mo><mn>0</mn><mi>z</mi></msubsup>
-                  <mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo>
-                  <msub><mi>η</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width=".16em"/><mi mathvariant="normal">d</mi><mi>t</mi>
+                  <mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>q</mi><mo stretchy="false">)</mo>
+                  <msub><mi>η</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mspace width=".16em"/><mi mathvariant="normal">d</mi><mi>q</mi>
                 </math>
               </div>
-              <p>令 <var>d</var> = 1 + |<var>x</var>|。每个半轴上 <var>d</var> 是一次函数，且 <var>z</var>′ = 1/<var>d</var><sup>2</sup>。因此 <var>B</var><sub>j</sub>′ 的系数 2<var>d</var>′<var>z</var>′ + <var>d</var><var>z</var>″ 正好为零，二阶导只剩下列一项。</p>
+              <p>令 <var>d</var> = <var>s</var><sub>j</sub> + |<var>t</var>|。将分母乘回样条势，再乘 <var>s</var><sub>j</sub> 的平方根，就得到用于计算交互的势函数。</p>
               <div class="equations">
-                <math display="block" aria-label="单位尺度曲率等于样条曲率除以一加绝对输入的三次幂">
-                  <msubsup><mi>G</mi><mi>j</mi><mo>″</mo></msubsup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo>
-                  <mfrac>
-                    <mrow><msub><mi>η</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow>
-                    <msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><mo>)</mo></mrow><mn>3</mn></msup>
-                  </mfrac>
+                <math display="block" aria-label="势函数等于尺度的平方根乘以尺度加输入绝对值，再乘样条势">
+                  <msub><mi>Φ</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
+                  <msqrt><msub><mi>s</mi><mi>j</mi></msub></msqrt>
+                  <mo>(</mo><msub><mi>s</mi><mi>j</mi></msub><mo>+</mo><mo stretchy="false">|</mo><mi>t</mi><mo stretchy="false">|</mo><mo>)</mo>
+                  <msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo>
                 </math>
               </div>
-              <p>用相同的初值 <var>s</var><sub>j</sub> = 1，对照学习尺度与固定尺度。在四项任务、每项三个配对种子的同宽实验中，改用固定尺度后，Airfoil MSE 从 0.03810 降到 0.03069，Digits 准确率从 98.395% 升到 98.765%，两项乘积的域外 MSE 均值也下降。固定尺度因此是一个简化候选。</p>
+              <p>在每个半轴上，<var>d</var> 是一次函数，<var>z</var>′ = <var>s</var><sub>j</sub>/<var>d</var><sup>2</sup>。求二阶导时，<var>B</var><sub>j</sub> 的系数随 <var>d</var>″ 消失，<var>B</var><sub>j</sub>′ 的系数 2<var>d</var>′<var>z</var>′ + <var>d</var><var>z</var>″ 也为零。剩下的乘数是 <var>s</var><sub>j</sub><sup>5/2</sup>/<var>d</var><sup>3</sup>，两侧在原点连续接上。</p>
+              <p>用相同的初值 <var>s</var><sub>j</sub> = 1，对照学习尺度与固定尺度。在四项任务、每项三个配对种子的同宽实验中，改用固定尺度后，Airfoil MSE 从 0.03810 降到 0.03069，Digits 准确率从 98.395% 升到 98.765%，两项乘积的域外 MSE 均值也下降。补测高频一元函数时，固定尺度的域内 MSE 在三个种子上都上升，均值是学习尺度的 2.31 倍。</p>
             </details>
           </section>
         </div>
