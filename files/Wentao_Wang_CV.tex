@@ -1,142 +1,246 @@
-%-------------------------
-% 中文一页简历（LaTeX）
-%------------------------
-
-\documentclass[a4paper,10pt]{ctexart}
-
-\usepackage[empty]{fullpage}
+% English academic CV, updated from https://botwwt.github.io/.
+% Compile from this directory with XeLaTeX or Tectonic.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage{hyperref}
 \usepackage{xcolor}
-\usepackage{fontawesome5}
 \usepackage{graphicx}
-\usepackage{tikz}
-
-\geometry{left=0.7cm, top=0.45cm, right=0.7cm, bottom=0.35cm}
-\pagestyle{empty}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+\geometry{left=1.7cm,right=1.7cm,top=1.5cm,bottom=1.7cm,footskip=22pt}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
 \urlstyle{same}
-
-\hypersetup{
-  colorlinks=true,
-  urlcolor=black,
-  linkcolor=black
-}
-
-\titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{-0.25em}\titlerule]
-\titlespacing*{\section}{0pt}{0.4em}{0.12em}
-
-\newcommand{\name}{王文韬}
-\newcommand{\phone}{+86 18865789159}
-\newcommand{\emaila}{shiyanxi1@mail.dlut.edu.cn}
+\definecolor{linkblue}{HTML}{174B70}
+\definecolor{muted}{HTML}{555555}
+\hypersetup{colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,
+  pdftitle={Wentao Wang - Curriculum Vitae},pdfauthor={Wentao Wang},
+  pdfsubject={Academic curriculum vitae, updated December 2026},
+  pdfkeywords={Wentao Wang, brain-inspired learning, language models, reinforcement learning}}
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{2pt}\titlerule]
+\titlespacing*{\section}{0pt}{11pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlist[itemize]{leftmargin=1.25em,itemsep=2pt,topsep=3pt,parsep=0pt,partopsep=0pt}
+\setlist[description]{leftmargin=1.9cm,labelindent=0pt,labelwidth=1.65cm,labelsep=.25cm,
+  align=left,font=\normalfont\bfseries,itemsep=3pt,topsep=3pt,parsep=0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{muted}Wentao Wang\quad Curriculum Vitae}
+\fancyfoot[R]{\footnotesize\color{muted}\thepage\ /\ \pageref*{LastPage}}
+\newcommand{\cvname}{Wentao Wang}
+\newcommand{\cvphone}{+86 18865789159}
+\newcommand{\cvemail}{shiyanxi1@mail.dlut.edu.cn}
+\newcommand{\me}{\textbf{Wentao Wang}}
+\newcommand{\eq}{\textsuperscript{*}}
+\newcommand{\adv}{\textsuperscript{\dag}}
+\newcommand{\cvlink}[2]{\href{#1}{[#2]}}
+\newcommand{\experience}[3]{%
+  \Needspace{5\baselineskip}%
+  \par\addvspace{5pt}\textbf{#1}\hfill #2\par
+  \textit{#3}\par\vspace{-2pt}}
+\newenvironment{publication}{%
+  \par\addvspace{7pt}\noindent\begin{minipage}{\linewidth}\raggedright
+}{\end{minipage}\par}
+\newcommand{\pubtitle}[1]{\textbf{#1}\par}
+\newcommand{\pubauthors}[1]{#1\par}
+\newcommand{\pubvenue}[1]{\textit{#1}\par}
 
 \begin{document}
-\fontsize{8.0pt}{9.2pt}\selectfont
+\fontsize{10.5pt}{13pt}\selectfont
+% Retain the original portrait and contact details.
+\noindent\begin{minipage}[c]{.84\linewidth}
+  {\LARGE\bfseries \cvname}\par\vspace{5pt}
+  \cvphone\quad\textbar\quad\href{mailto:\cvemail}{\cvemail}\par
+  \href{https://botwwt.github.io/}{Homepage}\quad\textbar\quad
+  \href{https://scholar.google.com/citations?user=tF1l1S0AAAAJ\&hl=en}{Google Scholar}\quad\textbar\quad
+  \href{https://github.com/Botwwt}{GitHub}\par
+  {\small\color{muted}Updated December 3, 2026}
+\end{minipage}\hfill
+\begin{minipage}[c]{.13\linewidth}
+  \includegraphics[width=\linewidth]{photo.png}
+\end{minipage}
 
-\vspace*{0.28cm}
-\noindent\hfill\smash{\raisebox{-1.74cm}{{\setlength{\fboxsep}{0pt}\fcolorbox{black!30}{white}{\includegraphics[width=1.72cm,height=2.38cm]{photo.png}}}}}\par
+\section{Profile \& Education}
+\textbf{Incoming Ph.D. student, Peking University (2027 entry).}
+College of Future Technology; advisor: Prof.\ Lei Ma.
 
-\begin{center}
-    {\LARGE\bfseries \name} \\[0.42em]
-    \faPhone\ \phone\hspace{0.25em}\textbar\hspace{0.25em}
-    \href{mailto:\emaila}{\faEnvelope\ \emaila}\hspace{0.25em}\textbar\hspace{0.25em}
-    \href{https://github.com/Botwwt}{\faGithub\ GitHub}\hspace{0.25em}\textbar\hspace{0.25em}
-    \href{https://scholar.google.com/citations?user=tF1l1S0AAAAJ\&hl=zh-CN}{\faGraduationCap\ Scholar}
-\end{center}
+\textbf{B.S. in Foundational Mathematical Sciences, Dalian University of Technology.}
+2023--2027; expected graduation: June 2027.
+\textbf{GPA:} 4.29/5.00; \textbf{weighted average:} 92.9/100; \textbf{major rank:} 7/99.
 
-\section{个人介绍}
-\begin{itemize}[leftmargin=1.25em, itemsep=0.08em, topsep=0.06em, parsep=0pt]
-    \item 北京大学未来技术学院2027年入学直博生，导师马雷。现为大连理工大学数理基础科学专业 2023 级本科生，预计 2027 年 6 月毕业。学分绩：4.29/5.00；加权平均分：92.9/100；专业排名：7/99。
-    \item 核心课程：数学分析（99）、高等代数（99）、概率论（99）、数据结构与算法（99）、最优化方法（99）、程序设计与算法（100）、解析几何（100）；英语成绩：CET-6 460，CET-4 522。
-    \item 技术技能与研究兴趣：熟练掌握 Python、MATLAB、Java；熟练使用 PyTorch、Hugging Face Transformers、TRL、Unsloth 等工具，关注类脑计算、大语言模型、强化学习与长上下文建模。
+\textbf{Research interests:} Brain-inspired learning, large language models, and reinforcement learning,
+with a focus on temporal credit assignment, memory-efficient learning, long-context modeling,
+and intelligent decision-making.
+
+\textbf{Technical skills:} Python, MATLAB, Java; PyTorch, Hugging Face Transformers, TRL, and Unsloth.
+
+\textbf{Selected coursework (scores out of 100):} Mathematical Analysis (99), Advanced Algebra (99),
+Probability (99), Data Structures and Algorithms (99), Optimization (99), Programming and Algorithms (100),
+and Analytic Geometry (100). \textbf{English:} CET-6 (460); CET-4 (522).
+
+\section{Research Experience}
+\experience{Peking University}{Oct.\ 2025 -- Present}{Research Intern; mentored by Guozhang Chen}
+\begin{itemize}
+  \item Study temporal credit assignment beyond BPTT through online, biologically inspired local learning rules;
+  analyze approximation error, stability, and scalability in recurrent and spiking networks.
 \end{itemize}
 
-\section{科研经历}
-\noindent\textbf{北京大学} \quad 科研实习生 \hfill 2025年10月 -- 至今
-\begin{itemize}[leftmargin=1.25em, itemsep=0.08em, topsep=0.06em, parsep=0pt]
-    \item 围绕现有更新方式 BPTT 的时序信用分配问题开展研究，关注在线、具生物启发且低内存的局部学习规则，并验证其近似误差、稳定性与可扩展性。
-\end{itemize}
-\vspace{0.04em}
-
-\noindent\textbf{中国科学院自动化研究所} \quad 科研实习生 \hfill 2024年12月 -- 2026年9月25日
-\begin{itemize}[leftmargin=1.25em, itemsep=0.08em, topsep=0.06em, parsep=0pt]
-    \item 参与协同边缘缓存、长上下文恢复与无线通信大模型综述等研究，负责环境与训练流程搭建、实验组织、图表绘制、技术写作，并参与后续专利材料整理。
-\end{itemize}
-\vspace{0.04em}
-
-\noindent\textbf{大连理工大学} \quad 本科科研 \hfill 2024年10月 -- 2025年3月
-\begin{itemize}[leftmargin=1.25em, itemsep=0.08em, topsep=0.06em, parsep=0pt]
-    \item 围绕取送货问题神经组合优化开展本科科研，完成模型设计、强化学习训练、基准构建、对比实验与论文撰写。
-\end{itemize}
-\vspace{0.04em}
-
-\noindent\textbf{东方理工大学} \quad 科研实习生 \hfill 2025年8月 -- 2025年11月
-\begin{itemize}[leftmargin=1.25em, itemsep=0.08em, topsep=0.06em, parsep=0pt]
-    \item 阅读世界模型与视觉语言大模型相关文献，梳理代表性方法与技术路线。
+\experience{Peking University}{Jul.\ 2026 -- Oct.\ 2026}{Research Intern; mentored by Meng Lu}
+\begin{itemize}
+  \item Studied state space models (SSMs), including Mamba, with a focus on efficient sequence modeling
+  and recurrent memory.
 \end{itemize}
 
-\section{科研成果}
-\noindent\textbf{Global Credit Assignment via Dynamical Criticality}
-\begin{itemize}[leftmargin=1.15em, itemsep=0.02em, topsep=0.03em, parsep=0pt]
-    \item \textbf{ICML 2026（CCF-A）已录用，第一作者}。北京大学。
-    \item 现有 BPTT 虽精确但内存随序列长度线性增长且易梯度不稳，在线局部规则虽高效却常带来较大偏差；为此提出基于临界动力学的局部学习规则，通过空间长程惯量和时间长程关联将全局信用传播近似为局部可计算教学信号，并推导仅需常数级激活内存与 $\mathcal{O}(H)$ 辅助状态的闭式更新，在 RNN、ConvRNN 和 SNN 上验证其精度、稳定性与可扩展性。负责全文撰写和实验。[预印本可按需提供]
-\end{itemize}
-\vspace{0.03em}
-
-\noindent\textbf{Decision-Making Large Language Model for Wireless Communication: A Comprehensive Survey on Key Techniques}
-\begin{itemize}[leftmargin=1.15em, itemsep=0.02em, topsep=0.03em, parsep=0pt]
-    \item \textbf{IEEE COMST 2025 已发表（IF 46.7，Q1），第三作者（导师一作）}。中科院自动化所。
-    \item 针对现有综述对通信场景训练数据与决策流程梳理不足的问题，系统总结无线通信中决策型大语言模型的数据构建、架构适配、推理控制、多智能体协同与开放问题，梳理任务建模、训练范式与评测维度；独立撰写数据构建、架构适配和开放挑战等核心章节，负责全文技术图示绘制。 \href{https://ieeexplore.ieee.org/document/11180008/}{[IEEE Xplore]}
-\end{itemize}
-\vspace{0.03em}
-
-\noindent\textbf{Cooperative Edge Caching with Large Language Model in Wireless Networks}
-\begin{itemize}[leftmargin=1.15em, itemsep=0.02em, topsep=0.03em, parsep=0pt]
-    \item \textbf{IEEE TMC 已录用（IF 9.2，Q1），第二作者（学生一作，导师一作）}。中科院自动化所。
-    \item 现有启发式缓存策略往往短视，DRL 方法又多依赖脆弱的数值状态/动作表示并在拓扑或流量变化下需要重训练；为此将协同边缘缓存形式化为大语言模型原生序列决策问题，构建多基站、多用户交互环境与文本到动作接口，完成 SFT+GRPO 训练并设计机会感知奖励，所得策略超过单基站单步穷举上限，并在不同用户规模、基站数量和请求分布下表现出良好泛化性；本人负责全文撰写和大部分实验。 \href{https://arxiv.org/abs/2602.13307}{[arXiv]} \href{https://github.com/gracefulning/CoopLLM-Cache}{[Code]}
-\end{itemize}
-\vspace{0.03em}
-
-\noindent\textbf{LinearARD: Linear-Memory Attention Distillation for RoPE Restoration}
-\begin{itemize}[leftmargin=1.15em, itemsep=0.02em, topsep=0.03em, parsep=0pt]
-    \item \textbf{NeurIPS 2026（CCF-A）已录用，共同一作（导师一作）}。中科院自动化所。
-    \item 现有 RoPE 缩放方法常破坏短上下文能力，CPT 成本高且易遗忘，已有恢复方法又多采用隐藏态匹配，难以精确校正注意力中的位置失真；为此提出 LinearARD，通过对齐原生 RoPE 教师与缩放 RoPE 学生的行级稠密自关系实现长上下文恢复蒸馏，并创新推导精确的线性内存 KL 散度核，在 LLaMA2-7B 4K$\to$32K 设定下仅用 4.25M Token 即可恢复 98.3\% 的短上下文基准性能；本人负责全文撰写。 \href{https://arxiv.org/abs/2604.00004}{[arXiv]} \href{https://github.com/gracefulning/LinearARD}{[Code]}
-\end{itemize}
-\vspace{0.03em}
-
-\noindent\textbf{MC-TRCM: Observation-Aware Recursive Fusion for Incomplete Mobile and Wearable Mental-Health Feature Views}
-\begin{itemize}[leftmargin=1.15em, itemsep=0.02em, topsep=0.03em, parsep=0pt]
-    \item \textbf{ICONIP 2026（CCF-C）已录用，第一作者}。大连理工大学。
-    \item 面向移动与可穿戴心理健康数据中异步、缺失的多源特征视图，提出 MC-TRCM，将各特征源独立编码并显式融入缺失信息，通过共享--私有潜变量、任务条件融合与递归预测实现多任务建模；在 DepreST-CAT 和 PSYCHE-D 的六项任务上取得领先或有竞争力的结果。 \href{https://github.com/Botwwt/MC-TRCM}{[Code]}
-\end{itemize}
-\vspace{0.03em}
-
-\noindent\textbf{Cluster-Aware Attention-Based Deep Reinforcement Learning for Pickup and Delivery Problems}
-\begin{itemize}[leftmargin=1.15em, itemsep=0.02em, topsep=0.03em, parsep=0pt]
-    \item \textbf{\textit{Applied Intelligence} 大修（IF 3.4，Q2），第一作者}。大连理工大学。
-    \item 现有 PDP 深度强化学习方法多在平坦图上隐式处理配对与先后约束，或依赖推理期协同搜索换取性能，导致结构利用不足且时延较高；为此提出 CAADRL，将全局自注意力、簇内注意力与动态双解码器结合，显式利用聚类结构求解取送货问题，在多个聚类基准数据集上取得领先性能，并较协同搜索基线显著降低推理时延。负责主实验和大部分撰写。 \href{https://arxiv.org/html/2603.10053v1}{[arXiv]} \href{https://github.com/Botwwt/CluPDTSP}{[Code]}
+\experience{Institute of Automation, Chinese Academy of Sciences}{Dec.\ 2024 -- Sep.\ 25, 2026}{Research Intern; mentored by Ning Yang}
+\begin{itemize}
+  \item Researched long-context restoration, memory-efficient attention distillation, and decision-making LLMs.
+  Built training pipelines and experiments; contributed to technical writing, figures, and patent materials.
 \end{itemize}
 
-\section{荣誉奖项}
-\begin{itemize}[leftmargin=1.25em, itemsep=0.025em, topsep=0.05em, parsep=0pt]
-    \item \makebox[7em][l]{2026年06月} Kaggle BirdCLEF+ 2026 \textbf{铜牌}
-    \item \makebox[7em][l]{2026年03月} Kaggle March Machine Learning Mania 2026 \textbf{铜牌}
-    \item \makebox[7em][l]{2026年02月} 美国大学生数学建模竞赛（MCM）\textbf{Meritorious Winner（M奖）}
-    \item \makebox[7em][l]{2025年11月} 全国英语翻译大赛 \textbf{国家二等奖}
-    \item \makebox[7em][l]{2024年12月} 辽宁省级大创项目主力队员
-    \item \makebox[7em][l]{2024年11月} 亚太地区大学生数学建模竞赛 \textbf{国家一等奖}
-    \item \makebox[7em][l]{2024年09月} 全国大学生数学建模竞赛 \textbf{省级一等奖}
-    \item \makebox[7em][l]{2024年01月} 美国大学生数学建模竞赛（MCM）\textbf{Honorable Mention}
+\experience{Eastern Institute of Technology, Ningbo}{Aug.\ 2025 -- Nov.\ 2025}{Research Intern; mentored by Wentao Zhu}
+\begin{itemize}
+  \item Reviewed representative work on world models and vision-language models, and mapped the main
+  methods and technical directions.
 \end{itemize}
 
-\section{学术服务与活动}
-\begin{itemize}[leftmargin=1.25em, itemsep=0.025em, topsep=0.05em, parsep=0pt]
-    \item \textbf{学术审稿}：担任国际期刊 \textit{Journal on Wireless Communications and Networking}（JCR Q3）审稿人。
-    \item \textbf{竞赛平台}：Kaggle 专家（Competitions Expert）。
-    \item \textbf{学术交流}：参与新加坡国立大学暑期学术交流项目。
+\experience{Dalian University of Technology}{Oct.\ 2024 -- Mar.\ 2025}{Undergraduate Researcher; mentored by Guangyu Zou}
+\begin{itemize}
+  \item Worked on neural combinatorial optimization for pickup-and-delivery problems, including model design,
+  reinforcement learning, benchmark construction, comparative experiments, and manuscript writing.
+\end{itemize}
+
+\clearpage
+\section{Publications \& Manuscripts}
+{\small\me\ is shown in bold. \eq\ Equal contribution; \adv\ advisor listed as first author.
+Journal impact factors (IF) refer to 2025 values.}
+\subsection{Selected Publications \& Manuscripts}
+
+\begin{publication}
+\pubtitle{Global Credit Assignment via Dynamical Criticality}
+\pubauthors{\me, Keren Gao, Guozhang Chen}
+\pubvenue{ICML 2026 (CCF-A), accepted. First author.}
+Studies temporal credit assignment using criticality-driven online local learning, with constant activation memory
+and $\mathcal{O}(H)$ auxiliary state. Evaluates accuracy, stability, and scalability in RNNs, ConvRNNs, and SNNs.
+Responsible for manuscript writing and experiments.
+\cvlink{https://openreview.net/forum?id=jI2TM7Kzlu}{OpenReview}
+\cvlink{https://github.com/Criticality-Cognitive-Computation-Lab/COLA}{Code}\par
+{\small\color{muted}Related presentation: Guozhang Chen, BAAI Conference, June 13, 2026.
+\cvlink{https://hub.baai.ac.cn/view/55652}{Official recap}
+\cvlink{https://event.baai.ac.cn/live/1033}{Replay}}
+\end{publication}
+
+\begin{publication}
+\pubtitle{MC-TRCM: Observation-Aware Recursive Fusion for Incomplete Mobile and Wearable Mental-Health Feature Views}
+\pubauthors{\me, Lifeng Han, Zining Ren, Hengyu Zhong, Guangyu Zou}
+\pubvenue{ICONIP 2026 (CCF-C), accepted. First author.}
+Observation-aware recursive fusion for asynchronous and incomplete mobile and wearable feature views,
+combining explicit missingness modeling, shared-private latent representations, and task-conditioned prediction.
+Achieves leading or competitive results on six tasks across DepreST-CAT and PSYCHE-D.
+\cvlink{https://github.com/Botwwt/MC-TRCM}{Code}
+\end{publication}
+
+\begin{publication}
+\pubtitle{LinearARD: Linear-Memory Attention Distillation for RoPE Restoration}
+\pubauthors{Ning Yang\eq\adv, Hengyu Zhong\eq, \me\eq, Baoliang Tian, Yuan Zhou, Haijun Zhang, Jun Wang}
+\pubvenue{NeurIPS 2026 (CCF-A), accepted. Co-first author; advisor listed first.}
+Aligns row-wise dense self-relations between native-RoPE teachers and RoPE-scaled students with an exact
+linear-memory KL objective. Restores 98.3\% of short-context performance on LLaMA2-7B scaled from 4K to 32K
+using 4.25M training tokens. Responsible for the full manuscript.
+\cvlink{https://arxiv.org/abs/2604.00004}{arXiv}
+\cvlink{https://github.com/gracefulning/LinearARD}{Code}
+\end{publication}
+
+\begin{publication}
+\pubtitle{Cluster-Aware Attention-Based Deep Reinforcement Learning for Pickup and Delivery Problems}
+\pubauthors{\me, Lifeng Han, Guangyu Zou}
+\pubvenue{Applied Intelligence, major revision (IF 3.5). First author.}
+CAADRL combines global self-attention, intra-cluster attention, and a gated dual-decoder to exploit clustered
+structure in pickup-and-delivery problems and reduce inference latency. Conducted the main experiments
+and contributed most of the manuscript writing.
+\cvlink{https://arxiv.org/abs/2603.10053}{arXiv}
+\cvlink{https://github.com/Botwwt/CluPDTSP}{Code}
+\end{publication}
+
+\begin{publication}
+\pubtitle{Decision-Making Large Language Model for Wireless Communication: A Comprehensive Survey on Key Techniques}
+\pubauthors{Ning Yang\adv, Mingrui Fan, \me, Haijun Zhang}
+\pubvenue{IEEE Communications Surveys \& Tutorials, published 2025 (IF 50.6). Third author; advisor listed first.}
+\textbf{ESI Highly Cited Paper (Top 1\%).}
+Surveys decision-making LLMs across data construction, architecture adaptation, reasoning control,
+multi-agent coordination, and open challenges. Independently contributed the sections on data generation
+and augmentation, architecture adaptation, and open challenges, and prepared technical figures.
+\cvlink{https://ieeexplore.ieee.org/document/11180008/}{IEEE Xplore}
+\end{publication}
+
+\begin{publication}
+\pubtitle{Cooperative Edge Caching with Large Language Model in Wireless Networks}
+\pubauthors{Ning Yang\adv, \me, Lingtao Ouyang, Haijun Zhang}
+\pubvenue{IEEE Transactions on Mobile Computing, accepted (IF 8.8). Second author; advisor listed first.}
+Formulates cooperative edge caching as an LLM-native sequential decision problem, with a validated text-to-action
+interface, an SFT+GRPO training pipeline, and an opportunity-aware reward. Evaluates generalization across
+user scales, base-station counts, and request distributions. Responsible for manuscript writing and most experiments.
+\cvlink{https://arxiv.org/abs/2602.13307}{arXiv}
+\cvlink{https://github.com/gracefulning/CoopLLM-Cache}{Code}
+\end{publication}
+
+\begin{publication}
+\pubtitle{You Only Think Once: Rescuing Hybrid Vision-Language Models Lost in Thought}
+\pubauthors{Tianyi Tan, \me, Xiaohan Li, Zining Ren, Siyuan Li, Xutao Mao, Rui Qian, Luoxi Zhang, Shiwen Ni}
+\pubvenue{arXiv:2611.28100, preprint, 2026. Second author.}
+YOTO combines probe-weighted direct answers with at most one failure-monitored reasoning attempt,
+improving visual reasoning in hybrid vision-language models while keeping the model weights frozen.
+\cvlink{https://arxiv.org/abs/2611.28100}{arXiv}
+\end{publication}
+
+\subsection{Other Collaborative Publications}
+
+\begin{publication}
+\pubtitle{VisAlloc: Allocating Visual Supervision for On-Policy Self-Distillation}
+\pubauthors{Haoran Xu\eq, Tian Chen\eq, Yuhe Wu, Yanbo Zhao, Junchi Liao, Hongyu Wang, Jiaze Li,
+\me, Yanfeng Li, Rui Qian}
+\pubvenue{arXiv:2611.25069, preprint, 2026.}
+Combines sample-level visual filtering with token-level counterfactual reweighting to improve on-policy
+self-distillation for visual reasoning.
+\cvlink{https://arxiv.org/abs/2611.25069}{arXiv}
+\cvlink{https://github.com/Kaelyn01/VisAlloc}{Code}
+\end{publication}
+
+\begin{publication}
+\pubtitle{Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents}
+\pubauthors{Xutao Mao\eq, Liangjie Zhao\eq, Leyao Wang, Rui Qian, Qiang Huang, \me, Bo Han, Xiang Zheng, Cong Wang}
+\pubvenue{arXiv:2607.10526, preprint, 2026.}
+Introduces PASB, a 1,600-task benchmark measuring whether personal agents store user claims and rely on them
+in subsequent sessions.
+\cvlink{https://arxiv.org/abs/2607.10526}{arXiv}
+\cvlink{https://github.com/henrymao2004/agent-sycophancy}{Code}
+\end{publication}
+
+\section{Honors \& Awards}
+\begin{description}
+  \item[2026] \textbf{National Second Prize}, \textquotedblleft Challenge Cup\textquotedblright\ China College Students' Business Plan Competition.
+  \item[Jun.\ 2026] \textbf{Bronze Medal}, Kaggle BirdCLEF+ 2026.
+  \item[Mar.\ 2026] \textbf{Bronze Medal}, Kaggle March Machine Learning Mania 2026.
+  \item[Feb.\ 2026] \textbf{Meritorious Winner}, Mathematical Contest in Modeling (MCM).
+  \item[Nov.\ 2025] \textbf{National Second Prize}, National English Translation Competition.
+  \item[Nov.\ 2024] \textbf{National First Prize}, Asia and Pacific Mathematical Contest in Modeling.
+  \item[Sep.\ 2024] \textbf{Provincial First Prize}, Contemporary Undergraduate Mathematical Contest in Modeling.
+  \item[Jan.\ 2024] \textbf{Honorable Mention}, Mathematical Contest in Modeling (MCM).
+\end{description}
+
+\section{Academic Service \& Activities}
+\begin{itemize}
+  \item \textbf{Reviewer:} ICLR, CVPR.
+  \item \textbf{Community:} Kaggle Competitions Expert.
+  \item \textbf{Academic exchange:} National University of Singapore summer program.
+  \item \textbf{Research training:} Core team member of a Liaoning provincial undergraduate innovation project (2024).
 \end{itemize}
 
 \end{document}
