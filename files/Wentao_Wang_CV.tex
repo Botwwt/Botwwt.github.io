@@ -1,4 +1,4 @@
-% English academic CV, updated from https://botwwt.github.io/.
+% English academic CV based on https://botwwt.github.io/.
 % Compile from this directory with XeLaTeX or Tectonic.
 \documentclass[a4paper,11pt]{article}
 \usepackage[T1]{fontenc}
@@ -21,15 +21,13 @@
 \definecolor{muted}{HTML}{555555}
 \hypersetup{colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,
   pdftitle={Wentao Wang - Curriculum Vitae},pdfauthor={Wentao Wang},
-  pdfsubject={Academic curriculum vitae, updated December 2026},
+  pdfsubject={Academic curriculum vitae},
   pdfkeywords={Wentao Wang, brain-inspired learning, language models, reinforcement learning}}
 \titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{2pt}\titlerule]
 \titlespacing*{\section}{0pt}{11pt}{6pt}
 \titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
 \titlespacing*{\subsection}{0pt}{8pt}{3pt}
 \setlist[itemize]{leftmargin=1.25em,itemsep=2pt,topsep=3pt,parsep=0pt,partopsep=0pt}
-\setlist[description]{leftmargin=1.9cm,labelindent=0pt,labelwidth=1.65cm,labelsep=.25cm,
-  align=left,font=\normalfont\bfseries,itemsep=3pt,topsep=3pt,parsep=0pt}
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
@@ -51,7 +49,9 @@
 }{\end{minipage}\par}
 \newcommand{\pubtitle}[1]{\textbf{#1}\par}
 \newcommand{\pubauthors}[1]{#1\par}
-\newcommand{\pubvenue}[1]{\textit{#1}\par}
+\newcommand{\pubvenue}[1]{{\small\color{linkblue}#1}\par}
+\newcommand{\award}[2]{%
+  {\par\noindent\hangindent=2.3cm\hangafter=1\makebox[2.3cm][l]{\textbf{#1}}#2\par}}
 
 \begin{document}
 \fontsize{10.5pt}{13pt}\selectfont
@@ -62,29 +62,27 @@
   \href{https://botwwt.github.io/}{Homepage}\quad\textbar\quad
   \href{https://scholar.google.com/citations?user=tF1l1S0AAAAJ\&hl=en}{Google Scholar}\quad\textbar\quad
   \href{https://github.com/Botwwt}{GitHub}\par
-  {\small\color{muted}Updated December 3, 2026}
 \end{minipage}\hfill
 \begin{minipage}[c]{.13\linewidth}
   \includegraphics[width=\linewidth]{photo.png}
 \end{minipage}
 
-\section{Profile \& Education}
-\textbf{Incoming Ph.D. student, Peking University (2027 entry).}
-College of Future Technology; advisor: Prof.\ Lei Ma.
+\section{Education \& Research Profile}
+\textbf{Peking University}\hfill 2027 entry (incoming)\par
+Incoming Ph.D. student, College of Future Technology. Advisor: Prof.\ Lei Ma.
 
-\textbf{B.S. in Foundational Mathematical Sciences, Dalian University of Technology.}
-2023--2027; expected graduation: June 2027.
-\textbf{GPA:} 4.29/5.00; \textbf{weighted average:} 92.9/100; \textbf{major rank:} 7/99.
+\textbf{Dalian University of Technology}\hfill 2023--2027 (expected)\par
+B.S. in Foundational Mathematical Sciences; expected graduation: June 2027.\par
+GPA: \textbf{4.29/5.00}\quad Weighted average: \textbf{92.9/100}\quad Major rank: \textbf{7/99}
 
-\textbf{Research interests:} Brain-inspired learning, large language models, and reinforcement learning,
-with a focus on temporal credit assignment, memory-efficient learning, long-context modeling,
-and intelligent decision-making.
+\textbf{Research interests:} Brain-inspired learning and temporal credit assignment; large language models
+and memory-efficient sequence modeling; reinforcement learning and neural combinatorial optimization.
 
 \textbf{Technical skills:} Python, MATLAB, Java; PyTorch, Hugging Face Transformers, TRL, and Unsloth.
 
-\textbf{Selected coursework (scores out of 100):} Mathematical Analysis (99), Advanced Algebra (99),
-Probability (99), Data Structures and Algorithms (99), Optimization (99), Programming and Algorithms (100),
-and Analytic Geometry (100). \textbf{English:} CET-6 (460); CET-4 (522).
+{\raggedright\textbf{Selected coursework (scores out of 100):} Mathematical Analysis (99), Advanced Algebra (99),
+\mbox{Probability} (99), Data Structures and Algorithms (99), Optimization (99), \mbox{Programming and Algorithms (100)},
+and \mbox{Analytic Geometry (100)}. \textbf{English:} CET-6 (460); CET-4 (522).\par}
 
 \section{Research Experience}
 \experience{Peking University}{Oct.\ 2025 -- Present}{Research Intern; mentored by Guozhang Chen}
@@ -126,10 +124,10 @@ Journal impact factors (IF) refer to 2025 values.}
 \begin{publication}
 \pubtitle{Global Credit Assignment via Dynamical Criticality}
 \pubauthors{\me, Keren Gao, Guozhang Chen}
-\pubvenue{ICML 2026 (CCF-A), accepted. First author.}
-Studies temporal credit assignment using criticality-driven online local learning, with constant activation memory
-and $\mathcal{O}(H)$ auxiliary state. Evaluates accuracy, stability, and scalability in RNNs, ConvRNNs, and SNNs.
-Responsible for manuscript writing and experiments.
+\pubvenue{ICML 2026 (CCF-A), accepted. \textbf{First author.}}
+Criticality-driven online local learning for temporal credit assignment beyond BPTT, with constant activation memory
+and $\mathcal{O}(H)$ auxiliary state. Evaluated accuracy, stability, and scalability in RNNs, ConvRNNs, and SNNs.\par
+\textbf{Contribution:} Manuscript writing and experiments.
 \cvlink{https://openreview.net/forum?id=jI2TM7Kzlu}{OpenReview}
 \cvlink{https://github.com/Criticality-Cognitive-Computation-Lab/COLA}{Code}\par
 {\small\color{muted}Related presentation: Guozhang Chen, BAAI Conference, June 13, 2026.
@@ -140,20 +138,21 @@ Responsible for manuscript writing and experiments.
 \begin{publication}
 \pubtitle{MC-TRCM: Observation-Aware Recursive Fusion for Incomplete Mobile and Wearable Mental-Health Feature Views}
 \pubauthors{\me, Lifeng Han, Zining Ren, Hengyu Zhong, Guangyu Zou}
-\pubvenue{ICONIP 2026 (CCF-C), accepted. First author.}
-Observation-aware recursive fusion for asynchronous and incomplete mobile and wearable feature views,
-combining explicit missingness modeling, shared-private latent representations, and task-conditioned prediction.
-Achieves leading or competitive results on six tasks across DepreST-CAT and PSYCHE-D.
+\pubvenue{ICONIP 2026 (CCF-C), accepted. \textbf{First author.}}
+Models asynchronous and incomplete mobile and wearable feature views using explicit missingness information,
+shared-private representations, and task-conditioned recursive fusion. Achieves leading or competitive results
+on six tasks across DepreST-CAT and PSYCHE-D.
 \cvlink{https://github.com/Botwwt/MC-TRCM}{Code}
 \end{publication}
 
 \begin{publication}
 \pubtitle{LinearARD: Linear-Memory Attention Distillation for RoPE Restoration}
 \pubauthors{Ning Yang\eq\adv, Hengyu Zhong\eq, \me\eq, Baoliang Tian, Yuan Zhou, Haijun Zhang, Jun Wang}
-\pubvenue{NeurIPS 2026 (CCF-A), accepted. Co-first author; advisor listed first.}
+\pubvenue{NeurIPS 2026 (CCF-A), accepted. \textbf{Co-first author}; advisor listed first.}
 Aligns row-wise dense self-relations between native-RoPE teachers and RoPE-scaled students with an exact
-linear-memory KL objective. Restores 98.3\% of short-context performance on LLaMA2-7B scaled from 4K to 32K
-using 4.25M training tokens. Responsible for the full manuscript.
+linear-memory KL objective. Restores \textbf{98.3\%} of short-context performance on LLaMA2-7B scaled from 4K to 32K
+using \textbf{4.25M training tokens}.\par
+\textbf{Contribution:} Full manuscript writing.
 \cvlink{https://arxiv.org/abs/2604.00004}{arXiv}
 \cvlink{https://github.com/gracefulning/LinearARD}{Code}
 \end{publication}
@@ -161,10 +160,10 @@ using 4.25M training tokens. Responsible for the full manuscript.
 \begin{publication}
 \pubtitle{Cluster-Aware Attention-Based Deep Reinforcement Learning for Pickup and Delivery Problems}
 \pubauthors{\me, Lifeng Han, Guangyu Zou}
-\pubvenue{Applied Intelligence, major revision (IF 3.5). First author.}
+\pubvenue{Applied Intelligence, major revision (IF 3.5). \textbf{First author.}}
 CAADRL combines global self-attention, intra-cluster attention, and a gated dual-decoder to exploit clustered
-structure in pickup-and-delivery problems and reduce inference latency. Conducted the main experiments
-and contributed most of the manuscript writing.
+structure in pickup-and-delivery problems and reduce inference latency.\par
+\textbf{Contribution:} Main experiments and most manuscript writing.
 \cvlink{https://arxiv.org/abs/2603.10053}{arXiv}
 \cvlink{https://github.com/Botwwt/CluPDTSP}{Code}
 \end{publication}
@@ -175,18 +174,20 @@ and contributed most of the manuscript writing.
 \pubvenue{IEEE Communications Surveys \& Tutorials, published 2025 (IF 50.6). Third author; advisor listed first.}
 \textbf{ESI Highly Cited Paper (Top 1\%).}
 Surveys decision-making LLMs across data construction, architecture adaptation, reasoning control,
-multi-agent coordination, and open challenges. Independently contributed the sections on data generation
-and augmentation, architecture adaptation, and open challenges, and prepared technical figures.
+multi-agent coordination, and open challenges.\par
+\textbf{Contribution:} Independently wrote the sections on
+data generation and augmentation, architecture adaptation, and open challenges, and prepared technical figures.
 \cvlink{https://ieeexplore.ieee.org/document/11180008/}{IEEE Xplore}
 \end{publication}
 
 \begin{publication}
 \pubtitle{Cooperative Edge Caching with Large Language Model in Wireless Networks}
 \pubauthors{Ning Yang\adv, \me, Lingtao Ouyang, Haijun Zhang}
-\pubvenue{IEEE Transactions on Mobile Computing, accepted (IF 8.8). Second author; advisor listed first.}
+\pubvenue{IEEE Transactions on Mobile Computing, accepted (IF 8.8). \textbf{Second author}; advisor listed first.}
 Formulates cooperative edge caching as an LLM-native sequential decision problem, with a validated text-to-action
 interface, an SFT+GRPO training pipeline, and an opportunity-aware reward. Evaluates generalization across
-user scales, base-station counts, and request distributions. Responsible for manuscript writing and most experiments.
+user scales, base-station counts, and request distributions.\par
+\textbf{Contribution:} Manuscript writing and most experiments.
 \cvlink{https://arxiv.org/abs/2602.13307}{arXiv}
 \cvlink{https://github.com/gracefulning/CoopLLM-Cache}{Code}
 \end{publication}
@@ -194,7 +195,7 @@ user scales, base-station counts, and request distributions. Responsible for man
 \begin{publication}
 \pubtitle{You Only Think Once: Rescuing Hybrid Vision-Language Models Lost in Thought}
 \pubauthors{Tianyi Tan, \me, Xiaohan Li, Zining Ren, Siyuan Li, Xutao Mao, Rui Qian, Luoxi Zhang, Shiwen Ni}
-\pubvenue{arXiv:2611.28100, preprint, 2026. Second author.}
+\pubvenue{arXiv:2611.28100, preprint, 2026. \textbf{Second author.}}
 YOTO combines probe-weighted direct answers with at most one failure-monitored reasoning attempt,
 improving visual reasoning in hybrid vision-language models while keeping the model weights frozen.
 \cvlink{https://arxiv.org/abs/2611.28100}{arXiv}
@@ -224,16 +225,14 @@ in subsequent sessions.
 \end{publication}
 
 \section{Honors \& Awards}
-\begin{description}
-  \item[2026] \textbf{National Second Prize}, \textquotedblleft Challenge Cup\textquotedblright\ China College Students' Business Plan Competition.
-  \item[Jun.\ 2026] \textbf{Bronze Medal}, Kaggle BirdCLEF+ 2026.
-  \item[Mar.\ 2026] \textbf{Bronze Medal}, Kaggle March Machine Learning Mania 2026.
-  \item[Feb.\ 2026] \textbf{Meritorious Winner}, Mathematical Contest in Modeling (MCM).
-  \item[Nov.\ 2025] \textbf{National Second Prize}, National English Translation Competition.
-  \item[Nov.\ 2024] \textbf{National First Prize}, Asia and Pacific Mathematical Contest in Modeling.
-  \item[Sep.\ 2024] \textbf{Provincial First Prize}, Contemporary Undergraduate Mathematical Contest in Modeling.
-  \item[Jan.\ 2024] \textbf{Honorable Mention}, Mathematical Contest in Modeling (MCM).
-\end{description}
+\award{Nov.\ 2026}{\textbf{National Second Prize}, \textquotedblleft Challenge Cup\textquotedblright\\China College Students' Business Plan Competition.}
+\award{Jun.\ 2026}{\textbf{Bronze Medal}, Kaggle BirdCLEF+ 2026.}
+\award{Mar.\ 2026}{\textbf{Bronze Medal}, Kaggle March Machine Learning Mania 2026.}
+\award{Feb.\ 2026}{\textbf{Meritorious Winner}, Mathematical Contest in Modeling (MCM).}
+\award{Nov.\ 2025}{\textbf{National Second Prize}, National English Translation Competition.}
+\award{Nov.\ 2024}{\textbf{National First Prize}, Asia and Pacific Mathematical Contest in Modeling.}
+\award{Sep.\ 2024}{\textbf{Provincial First Prize}, Contemporary Undergraduate Mathematical Contest in Modeling.}
+\award{Jan.\ 2024}{\textbf{Honorable Mention}, Mathematical Contest in Modeling (MCM).}
 
 \section{Academic Service \& Activities}
 \begin{itemize}
