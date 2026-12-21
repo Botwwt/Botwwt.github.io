@@ -604,7 +604,7 @@ html[lang="en"] .navbar-nav a:not(:last-child) {
   font-weight: 500;
 }
 
-.paper-metrics a, .paper-distinction {
+.paper-metrics a, .paper-rank, .paper-distinction {
   padding: .12rem .45rem;
   border: 1px solid var(--global-divider-color);
   border-radius: 3px;

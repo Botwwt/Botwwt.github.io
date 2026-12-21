@@ -42,8 +42,9 @@
           <span class="author-role">{{ t.authorship_roles[paper.authorship_role] }}</span>
         </p>
         <p class="periodical"><em>{{ paper.meta[variant][lang] }}</em> <span class="paper-status">· {{ status }}</span></p>
-        {% if paper.impact_factor or paper.recognition %}
+        {% if paper.ccf or paper.impact_factor or paper.recognition %}
         <p class="paper-metrics">
+          {% if paper.ccf %}{% if paper.ccf_source %}<a class="paper-rank" href="{{ paper.ccf_source }}">{{ paper.ccf[lang] }}</a>{% else %}<span class="paper-rank">{{ paper.ccf[lang] }}</span>{% endif %}{% endif %}
           {% if paper.impact_factor %}<a href="{{ paper.impact_factor_source }}" title="{{ t.journal_impact_factor }}">{{ paper.impact_factor[lang] }} ({{ paper.impact_factor_year }})</a>{% endif %}
           {% if paper.recognition %}<span class="paper-distinction">{{ paper.recognition[lang] }}</span>{% endif %}
         </p>
