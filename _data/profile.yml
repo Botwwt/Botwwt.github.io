@@ -56,8 +56,10 @@ labels:
     authorship_roles:
       first: First author
       cofirst: Co-first author
+      student_first: Student first author
       second: Second author
-      advisor_first: Advisor listed first
+      advisor_first: Third author · Advisor listed first
+      coauthor: Co-author
     related_talk: Related talk
     speaker: Speaker
     watch_talk: Watch the official forum replay
@@ -126,8 +128,10 @@ labels:
     authorship_roles:
       first: 第一作者
       cofirst: 共同第一作者
+      student_first: 学生第一作者
       second: 第二作者
-      advisor_first: 导师一作
+      advisor_first: 第三作者 · 导师一作
+      coauthor: 合作作者
     related_talk: 相关报告
     speaker: 主讲
     watch_talk: 观看官方论坛回放

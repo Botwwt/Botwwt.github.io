@@ -543,6 +543,22 @@ html[lang="en"] .navbar-nav a:not(:last-child) {
   line-height: 0;
 }
 
+.author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .7rem;
+}
+
+.author-role {
+  padding: .1rem .45rem;
+  border-radius: 3px;
+  background: var(--global-tint-color);
+  color: var(--global-theme-color);
+  font-size: .8125rem;
+  font-weight: 500;
+}
+
 .authorship-note {
   color: var(--global-text-color-light);
   font-size: .875rem;

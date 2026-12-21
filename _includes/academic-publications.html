@@ -8,7 +8,6 @@
     <button type="button" data-filter="selected" aria-pressed="false">{{ t.selected }}</button>
   </div>
 </div>
-<p class="authorship-note">{{ t.authorship_note }}</p>
 {% comment %}Bibliography rows adapted from al-folio v0.16.3, using the existing publication data.{% endcomment %}
 <div class="publications">
   {% for group in site.data.publications.groups %}
@@ -34,11 +33,10 @@
       </div>
       <div class="paper-body">
         <h4 class="title">{% if paper.title_url %}<a href="{{ paper.title_url | relative_url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h4>
-        {% if paper.authors %}<p class="author">{{ paper.authors[lang] }}</p>{% endif %}
+        <p class="author"><strong>Wentao Wang</strong><span class="author-role">{{ t.authorship_roles[paper.authorship_role] }}</span></p>
         <p class="periodical"><em>{{ paper.meta[variant][lang] }}</em> <span class="paper-status">· {{ status }}</span></p>
-        {% if t.authorship_roles[paper.authorship_role] or paper.impact_factor or paper.recognition %}
+        {% if paper.impact_factor or paper.recognition %}
         <p class="paper-metrics">
-          {% if t.authorship_roles[paper.authorship_role] %}<span class="paper-role paper-role--{{ paper.authorship_role }}">{{ t.authorship_roles[paper.authorship_role] }}</span>{% endif %}
           {% if paper.impact_factor %}<a href="{{ paper.impact_factor_source }}" title="{{ t.journal_impact_factor }}">{{ paper.impact_factor[lang] }} ({{ paper.impact_factor_year }})</a>{% endif %}
           {% if paper.recognition %}<span class="paper-distinction">{{ paper.recognition[lang] }}</span>{% endif %}
         </p>
