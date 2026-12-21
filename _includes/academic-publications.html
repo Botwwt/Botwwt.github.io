@@ -33,7 +33,14 @@
       </div>
       <div class="paper-body">
         <h4 class="title">{% if paper.title_url %}<a href="{{ paper.title_url | relative_url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h4>
-        <p class="author"><strong>Wentao Wang</strong><span class="author-role">{{ t.authorship_roles[paper.authorship_role] }}</span></p>
+        <p class="author">
+          {% if paper.authorship_role == 'first' or paper.authorship_role == 'cofirst' or paper.authorship_role == 'student_first' %}
+          <strong>Wentao Wang</strong>
+          {% else %}
+          <span class="author-list" title="{{ t.authorship_note }}">{{ paper.authors[lang] }}</span>
+          {% endif %}
+          <span class="author-role">{{ t.authorship_roles[paper.authorship_role] }}</span>
+        </p>
         <p class="periodical"><em>{{ paper.meta[variant][lang] }}</em> <span class="paper-status">· {{ status }}</span></p>
         {% if paper.impact_factor or paper.recognition %}
         <p class="paper-metrics">

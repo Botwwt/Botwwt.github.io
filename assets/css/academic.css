@@ -559,6 +559,10 @@ html[lang="en"] .navbar-nav a:not(:last-child) {
   font-weight: 500;
 }
 
+.author-list {
+  min-width: 0;
+}
+
 .authorship-note {
   color: var(--global-text-color-light);
   font-size: .875rem;

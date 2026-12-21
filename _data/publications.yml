@@ -1,7 +1,7 @@
 home_limit: 6
 groups:
 - id: important
-  roles: [student_first, cofirst, second, advisor_first]
+  roles: [first, student_first, cofirst, second, advisor_first]
   title:
     en: Selected publications
     zh: 重要论文
@@ -177,7 +177,7 @@ items:
       zh: IEEE Xplore
   venue: IEEE COMST 2025
 - id: sparc
-  authorship_role: student_first
+  authorship_role: first
   selected: true
   section: preprint
   venue: arXiv 2026
@@ -212,7 +212,7 @@ items:
       en: Code
       zh: 代码
 - id: global-credit-criticality
-  authorship_role: student_first
+  authorship_role: first
   section: conference
   badge:
     en: ICML 2026 | Accepted
@@ -292,7 +292,7 @@ items:
         zh: 报告回放
   venue: ICML 2026
 - id: mc-trcm
-  authorship_role: student_first
+  authorship_role: first
   section: conference
   selected: true
   venue: ICONIP 2026
@@ -336,7 +336,7 @@ items:
   thumbnail: /images/publications/thumbnails/mc-trcm.png
   alt: 'MC-TRCM architecture from Figure 2: source tokens, FiLM-conditioned Transformer fusion, and recursive prediction'
 - id: caadrl-pdp
-  authorship_role: student_first
+  authorship_role: first
   selected: true
   section: journal
   badge:
