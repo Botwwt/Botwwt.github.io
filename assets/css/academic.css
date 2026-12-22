@@ -616,6 +616,10 @@ html[lang="en"] .navbar-nav a:not(:last-child) {
   overflow-wrap: anywhere;
 }
 
+.author-byline strong {
+  white-space: nowrap;
+}
+
 .byline-role {
   margin: .3rem 0 0;
 }
