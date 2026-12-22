@@ -604,6 +604,22 @@ html[lang="en"] .navbar-nav a:not(:last-child) {
   display: inline-block;
 }
 
+.paper-authorship--byline {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.author-byline {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.byline-role {
+  margin: .3rem 0 0;
+}
+
 .authorship-note {
   color: var(--global-text-color-light);
   font-size: .8125rem;

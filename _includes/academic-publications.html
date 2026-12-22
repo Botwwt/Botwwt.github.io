@@ -34,6 +34,7 @@
       </div>
       <div class="paper-body">
         <h4 class="title">{% if paper.title_url %}<a href="{{ paper.title_url | relative_url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h4>
+        {% if paper.authorship_role == 'first' or paper.authorship_role == 'cofirst' or paper.authorship_role == 'student_first' %}
         <div class="paper-authorship">
           <p class="author">
             <strong class="author-name">Wentao Wang{% if paper.authorship_role == 'cofirst' %}<sup>*</sup>{% endif %}</strong>
@@ -41,6 +42,12 @@
           </p>
           <p class="coauthors"><span class="coauthors-label">{{ t.coauthors }}</span> {% assign author_names = paper.authors[lang] | split: ', ' %}{% assign author_separator = '' %}{% for author_name in author_names %}{% unless author_name contains '<strong>Wentao Wang</strong>' %}{{ author_separator }}<span class="coauthor-name">{{ author_name }}</span>{% assign author_separator = ', ' %}{% endunless %}{% endfor %}</p>
         </div>
+        {% else %}
+        <div class="paper-authorship paper-authorship--byline">
+          <p class="author-byline">{{ paper.authors[lang] }}</p>
+          <p class="byline-role"><span class="author-role">{{ t.authorship_roles[paper.authorship_role] }}</span></p>
+        </div>
+        {% endif %}
         <p class="periodical"><em>{{ paper.meta[variant][lang] }}</em> <span class="paper-status">· {{ status }}</span></p>
         {% if paper.ccf or paper.impact_factor or paper.recognition %}
         <p class="paper-metrics">

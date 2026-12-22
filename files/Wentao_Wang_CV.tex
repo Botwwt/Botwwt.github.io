@@ -50,6 +50,9 @@
 \newcommand{\pubauthors}[3]{%
   {\me#2\hspace{.7em}{\setlength{\fboxsep}{2.5pt}\colorbox{authorbg}{\fontsize{8.5pt}{10pt}\selectfont\color{linkblue}#3}}}\par\nobreak
   {\fontsize{9.3pt}{11.3pt}\selectfont\color{muted}\textit{with} #1\par}}
+\newcommand{\pubbyline}[2]{%
+  {\fontsize{9.5pt}{11.5pt}\selectfont #1\par}\nobreak
+  {\fontsize{8.5pt}{10pt}\selectfont\color{muted}#2\par}}
 \newcommand{\pubvenue}[1]{{\small\color{linkblue}#1}\par}
 \newcommand{\award}[2]{%
   {\par\noindent\hangindent=2.3cm\hangafter=1\makebox[2.3cm][l]{\textbf{#1}}#2\par}}
@@ -192,7 +195,7 @@ structure in pickup-and-delivery problems and reduce inference latency.
 
 \begin{publication}
 \pubtitle{You Only Think Once: Rescuing Hybrid Vision-Language Models Lost in Thought}
-\pubauthors{Tianyi Tan, Xiaohan Li, Zining Ren, Siyuan Li, Xutao Mao, Rui Qian, Luoxi Zhang, Shiwen Ni}{}{Second author}
+\pubbyline{Tianyi Tan, \me, Xiaohan Li, Zining Ren, Siyuan Li, Xutao Mao, Rui Qian, Luoxi Zhang, Shiwen Ni}{Second author}
 \pubvenue{arXiv:2611.28100, preprint, 2026.}
 YOTO combines probe-weighted direct answers with at most one failure-monitored reasoning attempt,
 improving visual reasoning in hybrid vision-language models while keeping the model weights frozen.
@@ -201,7 +204,7 @@ improving visual reasoning in hybrid vision-language models while keeping the mo
 
 \begin{publication}
 \pubtitle{Decision-Making Large Language Model for Wireless Communication: A Comprehensive Survey on Key Techniques}
-\pubauthors{Ning Yang\textsuperscript{\dag}, Mingrui Fan, Haijun Zhang}{}{Third author; advisor listed first}
+\pubbyline{Ning Yang\textsuperscript{\dag}, Mingrui Fan, \me, Haijun Zhang}{Third author; advisor listed first}
 \pubvenue{IEEE Communications Surveys \& Tutorials, published 2025 (IF 50.6).}
 \textbf{ESI Highly Cited Paper (Top 1\%).}
 Surveys decision-making LLMs across data construction, architecture adaptation, reasoning control,
@@ -213,7 +216,7 @@ multi-agent coordination, and open challenges.
 
 \begin{publication}
 \pubtitle{VisAlloc: Allocating Visual Supervision for On-Policy Self-Distillation}
-\pubauthors{Haoran Xu\textsuperscript{*}, Tian Chen\textsuperscript{*}, Yuhe Wu, Yanbo Zhao, Junchi Liao, Hongyu Wang, Jiaze Li, Yanfeng Li, Rui Qian}{}{Co-author}
+\pubbyline{Haoran Xu\textsuperscript{*}, Tian Chen\textsuperscript{*}, Yuhe Wu, Yanbo Zhao, Junchi Liao, Hongyu Wang, Jiaze Li, \me, Yanfeng Li, Rui Qian}{Co-author}
 \pubvenue{arXiv:2611.25069, preprint, 2026.}
 Combines sample-level visual filtering with token-level counterfactual reweighting to improve on-policy
 self-distillation for visual reasoning.
@@ -223,7 +226,7 @@ self-distillation for visual reasoning.
 
 \begin{publication}
 \pubtitle{Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents}
-\pubauthors{Xutao Mao\textsuperscript{*}, Liangjie Zhao\textsuperscript{*}, Leyao Wang, Rui Qian, Qiang Huang, Bo Han, Xiang Zheng, Cong Wang}{}{Co-author}
+\pubbyline{Xutao Mao\textsuperscript{*}, Liangjie Zhao\textsuperscript{*}, Leyao Wang, Rui Qian, Qiang Huang, \me, Bo Han, Xiang Zheng, Cong Wang}{Co-author}
 \pubvenue{arXiv:2607.10526, preprint, 2026.}
 Introduces PASB, a 1,600-task benchmark measuring whether personal agents store user claims and rely on them
 in subsequent sessions.
