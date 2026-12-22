@@ -467,7 +467,8 @@ html[lang="en"] .navbar-nav a:not(:last-child) {
   font-weight: 500;
 }
 
-.publication-group--important .publication-count {
+.publication-group--important .publication-count,
+.publication-group--selected-collaborations .publication-count {
   background: var(--global-tint-color);
   color: var(--global-theme-color);
 }
@@ -533,56 +534,80 @@ html[lang="en"] .navbar-nav a:not(:last-child) {
   color: var(--global-theme-color);
 }
 
-.author, .periodical, .paper-summary {
+.periodical, .paper-summary {
   margin: .35rem 0;
   overflow-wrap: break-word;
 }
 
-.author sup {
+.paper-authorship {
+  margin: .65rem 0 .6rem;
+  padding-left: .75rem;
+  border-left: 2px solid var(--global-divider-color);
+}
+
+.paper[data-authorship="first"] .paper-authorship,
+.paper[data-authorship="cofirst"] .paper-authorship,
+.paper[data-authorship="student_first"] .paper-authorship {
+  border-left-color: var(--global-theme-color);
+}
+
+.paper-authorship sup {
   font-size: .75em;
   line-height: 0;
 }
 
 .author {
+  margin: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .3rem .7rem;
+  gap: .35rem .65rem;
+}
+
+.author-name {
+  white-space: nowrap;
+  font-size: .95rem;
+  letter-spacing: .005em;
 }
 
 .author-role {
-  padding: .1rem .45rem;
-  border-radius: 3px;
-  background: var(--global-tint-color);
-  color: var(--global-theme-color);
-  font-size: .8125rem;
+  padding: .15rem .5rem;
+  border-radius: 4px;
+  background: var(--global-divider-color);
+  color: var(--global-text-color-light);
+  font-size: .75rem;
   font-weight: 500;
+  line-height: 1.35;
 }
 
-.author-list {
-  min-width: 0;
+.paper[data-authorship="first"] .author-role,
+.paper[data-authorship="cofirst"] .author-role,
+.paper[data-authorship="student_first"] .author-role {
+  background: var(--global-tint-color);
+  color: var(--global-theme-color);
+}
+
+.coauthors {
+  margin: .3rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: .85rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.coauthors-label {
+  margin-right: .2rem;
+  font-style: italic;
+}
+
+.coauthor-name {
+  display: inline-block;
 }
 
 .authorship-note {
   color: var(--global-text-color-light);
-  font-size: .875rem;
-  margin-bottom: .5rem;
-}
-
-.paper-role {
-  display: inline-block;
-  padding: .12rem .45rem;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 3px;
-  color: var(--global-text-color-light);
   font-size: .8125rem;
-  font-weight: 500;
-}
-
-.paper-role--first, .paper-role--cofirst {
-  border-color: transparent;
-  background: var(--global-tint-color);
-  color: var(--global-theme-color);
+  margin: .65rem 0 .5rem;
 }
 
 .periodical {

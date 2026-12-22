@@ -19,6 +19,7 @@
 \urlstyle{same}
 \definecolor{linkblue}{HTML}{174B70}
 \definecolor{muted}{HTML}{555555}
+\definecolor{authorbg}{HTML}{EEF4F8}
 \hypersetup{colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,
   pdftitle={Wentao Wang - Curriculum Vitae},pdfauthor={Wentao Wang},
   pdfsubject={Academic curriculum vitae},
@@ -46,7 +47,9 @@
   \par\addvspace{7pt}\noindent\begin{minipage}{\linewidth}\raggedright
 }{\end{minipage}\par}
 \newcommand{\pubtitle}[1]{\textbf{#1}\par}
-\newcommand{\pubauthors}[2]{#1\quad{\small\color{linkblue}#2}\par}
+\newcommand{\pubauthors}[3]{%
+  {\me#2\hspace{.7em}{\setlength{\fboxsep}{2.5pt}\colorbox{authorbg}{\fontsize{8.5pt}{10pt}\selectfont\color{linkblue}#3}}}\par\nobreak
+  {\fontsize{9.3pt}{11.3pt}\selectfont\color{muted}\textit{with} #1\par}}
 \newcommand{\pubvenue}[1]{{\small\color{linkblue}#1}\par}
 \newcommand{\award}[2]{%
   {\par\noindent\hangindent=2.3cm\hangafter=1\makebox[2.3cm][l]{\textbf{#1}}#2\par}}
@@ -115,11 +118,12 @@ and \mbox{Analytic Geometry (100)}. \textbf{English:} CET-6 (460); CET-4 (522).\
 
 \clearpage
 \section{Publications \& Manuscripts}
-\subsection{Selected Publications \& Manuscripts}
+{\small\color{muted}\textsuperscript{*} Equal contribution\quad\textsuperscript{\dag} Advisor listed first.}\par
+\subsection{First-author \& Co-led Research}
 
 \begin{publication}
 \pubtitle{Global Credit Assignment via Dynamical Criticality}
-\pubauthors{\me}{First author}
+\pubauthors{Keren Gao, Guozhang Chen}{}{First author}
 \pubvenue{ICML 2026 (CCF-A), accepted.}
 Criticality-driven online local learning for temporal credit assignment beyond BPTT, with constant activation memory
 and $\mathcal{O}(H)$ auxiliary state. Evaluated accuracy, stability, and scalability in RNNs, ConvRNNs, and SNNs.
@@ -132,7 +136,7 @@ and $\mathcal{O}(H)$ auxiliary state. Evaluated accuracy, stability, and scalabi
 
 \begin{publication}
 \pubtitle{LinearARD: Linear-Memory Attention Distillation for RoPE Restoration}
-\pubauthors{\me}{Co-first author}
+\pubauthors{Ning Yang\textsuperscript{*\dag}, Hengyu Zhong\textsuperscript{*}, Baoliang Tian, Yuan Zhou, Haijun Zhang, Jun Wang}{\textsuperscript{*}}{Co-first author}
 \pubvenue{NeurIPS 2026 (CCF-A), accepted.}
 Aligns row-wise dense self-relations between native-RoPE teachers and RoPE-scaled students with an exact
 linear-memory KL objective. Restores \textbf{98.3\%} of short-context performance on LLaMA2-7B scaled from 4K to 32K
@@ -143,7 +147,7 @@ using \textbf{4.25M training tokens}.
 
 \begin{publication}
 \pubtitle{Cooperative Edge Caching with Large Language Model in Wireless Networks}
-\pubauthors{\me}{Student first author}
+\pubauthors{Ning Yang\textsuperscript{\dag}, Lingtao Ouyang, Haijun Zhang}{}{Student first author}
 \pubvenue{IEEE Transactions on Mobile Computing (CCF-A), accepted (IF 8.8).}
 Formulates cooperative edge caching as an LLM-native sequential decision problem, with a validated text-to-action
 interface, an SFT+GRPO training pipeline, and an opportunity-aware reward. Evaluates generalization across
@@ -153,18 +157,8 @@ user scales, base-station counts, and request distributions.
 \end{publication}
 
 \begin{publication}
-\pubtitle{Decision-Making Large Language Model for Wireless Communication: A Comprehensive Survey on Key Techniques}
-\pubauthors{Ning Yang\textsuperscript{\dag}, Mingrui Fan, \me, Haijun Zhang}{Third author; advisor listed first}
-\pubvenue{IEEE Communications Surveys \& Tutorials, published 2025 (IF 50.6).}
-\textbf{ESI Highly Cited Paper (Top 1\%).}
-Surveys decision-making LLMs across data construction, architecture adaptation, reasoning control,
-multi-agent coordination, and open challenges.
-\cvlink{https://ieeexplore.ieee.org/document/11180008/}{IEEE Xplore}
-\end{publication}
-
-\begin{publication}
 \pubtitle{Shared Phase and Retention Control for Efficient Adaptive Spectral Recurrence}
-\pubauthors{\me}{First author}
+\pubauthors{Hengyu Zhong, Yunhan Jiang, Jialiang An, Meng Lu}{}{First author}
 \pubvenue{arXiv:2609.39082, preprint, 2026.}
 SPARC uses two shared input-dependent controls for retention and phase across heterogeneous spectral modes.
 Its diagonal affine recurrence supports parallel BPTT and exact structured RTRL with constant-memory inference.
@@ -174,7 +168,7 @@ Its diagonal affine recurrence supports parallel BPTT and exact structured RTRL 
 
 \begin{publication}
 \pubtitle{MC-TRCM: Observation-Aware Recursive Fusion for Incomplete Mobile and Wearable Mental-Health Feature Views}
-\pubauthors{\me}{First author}
+\pubauthors{Lifeng Han, Zining Ren, Hengyu Zhong, Guangyu Zou}{}{First author}
 \pubvenue{ICONIP 2026 (CCF-C), accepted.}
 Models asynchronous and incomplete mobile and wearable feature views using explicit missingness information,
 shared-private representations, and task-conditioned recursive fusion. Achieves leading or competitive results
@@ -184,7 +178,7 @@ on six tasks across DepreST-CAT and PSYCHE-D.
 
 \begin{publication}
 \pubtitle{Cluster-Aware Attention-Based Deep Reinforcement Learning for Pickup and Delivery Problems}
-\pubauthors{\me}{First author}
+\pubauthors{Lifeng Han, Guangyu Zou}{}{First author}
 \pubvenue{Applied Intelligence, major revision (IF 3.5).}
 CAADRL combines global self-attention, intra-cluster attention, and a gated dual-decoder to exploit clustered
 structure in pickup-and-delivery problems and reduce inference latency.
@@ -192,20 +186,34 @@ structure in pickup-and-delivery problems and reduce inference latency.
 \cvlink{https://github.com/Botwwt/CluPDTSP}{Code}
 \end{publication}
 
+\clearpage
+\section{Publications \& Manuscripts (continued)}
+\subsection{Selected Collaborations}
+
 \begin{publication}
 \pubtitle{You Only Think Once: Rescuing Hybrid Vision-Language Models Lost in Thought}
-\pubauthors{Tianyi Tan, \me, Xiaohan Li, Zining Ren, Siyuan Li, Xutao Mao, Rui Qian, Luoxi Zhang, Shiwen Ni}{Second author}
+\pubauthors{Tianyi Tan, Xiaohan Li, Zining Ren, Siyuan Li, Xutao Mao, Rui Qian, Luoxi Zhang, Shiwen Ni}{}{Second author}
 \pubvenue{arXiv:2611.28100, preprint, 2026.}
 YOTO combines probe-weighted direct answers with at most one failure-monitored reasoning attempt,
 improving visual reasoning in hybrid vision-language models while keeping the model weights frozen.
 \cvlink{https://arxiv.org/abs/2611.28100}{arXiv}
 \end{publication}
 
-\subsection{Other Collaborative Publications}
+\begin{publication}
+\pubtitle{Decision-Making Large Language Model for Wireless Communication: A Comprehensive Survey on Key Techniques}
+\pubauthors{Ning Yang\textsuperscript{\dag}, Mingrui Fan, Haijun Zhang}{}{Third author; advisor listed first}
+\pubvenue{IEEE Communications Surveys \& Tutorials, published 2025 (IF 50.6).}
+\textbf{ESI Highly Cited Paper (Top 1\%).}
+Surveys decision-making LLMs across data construction, architecture adaptation, reasoning control,
+multi-agent coordination, and open challenges.
+\cvlink{https://ieeexplore.ieee.org/document/11180008/}{IEEE Xplore}
+\end{publication}
+
+\subsection{Other Collaborations}
 
 \begin{publication}
 \pubtitle{VisAlloc: Allocating Visual Supervision for On-Policy Self-Distillation}
-\pubauthors{Haoran Xu\textsuperscript{*}, Tian Chen\textsuperscript{*}, Yuhe Wu, Yanbo Zhao, Junchi Liao, Hongyu Wang, Jiaze Li, \me, Yanfeng Li, Rui Qian}{Co-author}
+\pubauthors{Haoran Xu\textsuperscript{*}, Tian Chen\textsuperscript{*}, Yuhe Wu, Yanbo Zhao, Junchi Liao, Hongyu Wang, Jiaze Li, Yanfeng Li, Rui Qian}{}{Co-author}
 \pubvenue{arXiv:2611.25069, preprint, 2026.}
 Combines sample-level visual filtering with token-level counterfactual reweighting to improve on-policy
 self-distillation for visual reasoning.
@@ -215,7 +223,7 @@ self-distillation for visual reasoning.
 
 \begin{publication}
 \pubtitle{Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents}
-\pubauthors{Xutao Mao\textsuperscript{*}, Liangjie Zhao\textsuperscript{*}, Leyao Wang, Rui Qian, Qiang Huang, \me, Bo Han, Xiang Zheng, Cong Wang}{Co-author}
+\pubauthors{Xutao Mao\textsuperscript{*}, Liangjie Zhao\textsuperscript{*}, Leyao Wang, Rui Qian, Qiang Huang, Bo Han, Xiang Zheng, Cong Wang}{}{Co-author}
 \pubvenue{arXiv:2607.10526, preprint, 2026.}
 Introduces PASB, a 1,600-task benchmark measuring whether personal agents store user claims and rely on them
 in subsequent sessions.

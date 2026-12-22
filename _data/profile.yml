@@ -53,6 +53,7 @@ labels:
     figure: View research figure
     publications_note: Published and accepted work, preprints, and manuscripts under review.
     authorship_note: "* Equal contribution · † Advisor listed first"
+    coauthors: with
     authorship_roles:
       first: First author
       cofirst: Co-first author
@@ -125,6 +126,7 @@ labels:
     figure: 查看研究示意图
     publications_note: 汇集已发表、已录用成果、预印本及在审论文，并标注当前状态。
     authorship_note: "* 共同一作 · † 导师一作"
+    coauthors: 合作者
     authorship_roles:
       first: 第一作者
       cofirst: 共同第一作者

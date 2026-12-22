@@ -1,15 +1,20 @@
 home_limit: 6
 groups:
 - id: important
-  roles: [first, student_first, cofirst, second, advisor_first]
+  roles: [first, cofirst, student_first]
   title:
-    en: Selected publications
-    zh: 重要论文
+    en: First-author & co-led research
+    zh: 一作与共同主导研究
+- id: selected-collaborations
+  roles: [second, advisor_first]
+  title:
+    en: Selected collaborations
+    zh: 重要合作论文
 - id: collaborations
   roles: [coauthor]
   title:
-    en: Collaborative publications
-    zh: 合作论文
+    en: Other collaborations
+    zh: 其他合作论文
 quartile_note:
   en: CAS quartiles follow the 2025 CAS upgraded list (major category); JCR quartiles follow the 2025 JCR labels. Selected venues also
     show CCF ranks. Impact factors are the publisher-reported 2025 values, verified in November 2026.
@@ -205,61 +210,6 @@ items:
       en: Code
       zh: 代码
   venue: IEEE TMC
-- id: wireless-llm-survey
-  authorship_role: advisor_first
-  section: journal
-  badge:
-    en: IEEE COMST | Published
-    zh: IEEE COMST | 已发表
-  sci:
-    en: CAS Q1
-    zh: 中科院 1 区
-  jcr:
-    en: JCR Q1
-    zh: JCR Q1
-  impact_factor:
-    en: IF 50.6
-    zh: IF 50.6
-  impact_factor_year: 2025
-  impact_factor_source: https://open.ieee.org/wp-content/uploads/IEEE-Title-List-September-2026-CAPES.pdf#page=1
-  recognition:
-    en: ESI Highly Cited Paper · Top 1%
-    zh: ESI 高被引论文 · Top 1%
-  image: /images/publications/wireless-llm-survey.png
-  thumbnail: /images/publications/thumbnails/wireless-llm-survey.jpg
-  alt: Survey of decision-making large language models for wireless communication
-  title: 'Decision-Making Large Language Model for Wireless Communication: A Comprehensive Survey on Key Techniques'
-  title_url: https://ieeexplore.ieee.org/document/11180008/
-  authors:
-    en: Ning Yang<sup>†</sup>, Mingrui Fan, <strong>Wentao Wang</strong>, Haijun Zhang
-    zh: Ning Yang<sup>†</sup>, Mingrui Fan, <strong>Wentao Wang</strong>, Haijun Zhang
-  meta:
-    home:
-      en: Institute of Automation, Chinese Academy of Sciences
-      zh: 中国科学院自动化研究所
-    full:
-      en: Institute of Automation, Chinese Academy of Sciences | Dec. 2024 - Aug. 2025
-      zh: 中国科学院自动化研究所 | 2024 年 12 月 - 2025 年 8 月
-  summary:
-    en: This survey organizes decision-making LLMs for wireless communication across data construction, architecture adaptation, reasoning control,
-      multi-agent coordination, and open challenges.
-    zh: 该综述系统总结无线通信中决策型大语言模型的数据构建、架构适配、推理控制、多智能体协同与开放问题。
-  bullets:
-    en:
-    - Surveys LLM-enabled decision-making for wireless communication across data, modeling, reasoning, inference, learning-based control, and
-      multi-agent settings.
-    - I independently contributed the sections on data generation and augmentation, architecture adaptation, and open challenges.
-    - The paper was published in <em>IEEE Communications Surveys & Tutorials</em>.
-    zh:
-    - 系统梳理无线通信场景下 LLM 决策研究，覆盖数据、模型、推理、控制与多智能体协同等关键维度。
-    - 我主要负责数据生成与增强、架构适配以及开放问题等部分的撰写。
-    - 论文已发表于 <em>IEEE Communications Surveys & Tutorials</em>。
-  links:
-  - url: https://ieeexplore.ieee.org/document/11180008/
-    label:
-      en: IEEE Xplore
-      zh: IEEE Xplore
-  venue: IEEE COMST 2025
 - id: sparc
   authorship_role: first
   selected: true
@@ -430,6 +380,61 @@ items:
     label:
       en: arXiv
       zh: arXiv
+- id: wireless-llm-survey
+  authorship_role: advisor_first
+  section: journal
+  badge:
+    en: IEEE COMST | Published
+    zh: IEEE COMST | 已发表
+  sci:
+    en: CAS Q1
+    zh: 中科院 1 区
+  jcr:
+    en: JCR Q1
+    zh: JCR Q1
+  impact_factor:
+    en: IF 50.6
+    zh: IF 50.6
+  impact_factor_year: 2025
+  impact_factor_source: https://open.ieee.org/wp-content/uploads/IEEE-Title-List-September-2026-CAPES.pdf#page=1
+  recognition:
+    en: ESI Highly Cited Paper · Top 1%
+    zh: ESI 高被引论文 · Top 1%
+  image: /images/publications/wireless-llm-survey.png
+  thumbnail: /images/publications/thumbnails/wireless-llm-survey.jpg
+  alt: Survey of decision-making large language models for wireless communication
+  title: 'Decision-Making Large Language Model for Wireless Communication: A Comprehensive Survey on Key Techniques'
+  title_url: https://ieeexplore.ieee.org/document/11180008/
+  authors:
+    en: Ning Yang<sup>†</sup>, Mingrui Fan, <strong>Wentao Wang</strong>, Haijun Zhang
+    zh: Ning Yang<sup>†</sup>, Mingrui Fan, <strong>Wentao Wang</strong>, Haijun Zhang
+  meta:
+    home:
+      en: Institute of Automation, Chinese Academy of Sciences
+      zh: 中国科学院自动化研究所
+    full:
+      en: Institute of Automation, Chinese Academy of Sciences | Dec. 2024 - Aug. 2025
+      zh: 中国科学院自动化研究所 | 2024 年 12 月 - 2025 年 8 月
+  summary:
+    en: This survey organizes decision-making LLMs for wireless communication across data construction, architecture adaptation, reasoning control,
+      multi-agent coordination, and open challenges.
+    zh: 该综述系统总结无线通信中决策型大语言模型的数据构建、架构适配、推理控制、多智能体协同与开放问题。
+  bullets:
+    en:
+    - Surveys LLM-enabled decision-making for wireless communication across data, modeling, reasoning, inference, learning-based control, and
+      multi-agent settings.
+    - I independently contributed the sections on data generation and augmentation, architecture adaptation, and open challenges.
+    - The paper was published in <em>IEEE Communications Surveys & Tutorials</em>.
+    zh:
+    - 系统梳理无线通信场景下 LLM 决策研究，覆盖数据、模型、推理、控制与多智能体协同等关键维度。
+    - 我主要负责数据生成与增强、架构适配以及开放问题等部分的撰写。
+    - 论文已发表于 <em>IEEE Communications Surveys & Tutorials</em>。
+  links:
+  - url: https://ieeexplore.ieee.org/document/11180008/
+    label:
+      en: IEEE Xplore
+      zh: IEEE Xplore
+  venue: IEEE COMST 2025
 - id: visalloc
   authorship_role: coauthor
   section: preprint
