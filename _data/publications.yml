@@ -151,6 +151,37 @@ items:
       zh: 代码
   venue: NeurIPS 2026
   title_url: https://arxiv.org/abs/2604.00004
+- id: evera
+  authorship_role: cofirst
+  selected: true
+  section: preprint
+  venue: arXiv 2026
+  badge:
+    en: arXiv 2026 | Preprint
+    zh: arXiv 2026 | 预印本
+  title: 'EVERA: Data-Free Self-Evolution of Unified Multimodal Models through Verifiable Experience'
+  title_url: https://arxiv.org/abs/2612.35248
+  authors:
+    en: Junming Liu<sup>*</sup>, <strong>Wentao Wang</strong><sup>*</sup>, Tianyi Tan, Binghang Lu, Yirong Chen, Changhong Mou, Ding Wang, Guang Lin
+    zh: Junming Liu<sup>*</sup>, <strong>Wentao Wang</strong><sup>*</sup>, Tianyi Tan, Binghang Lu, Yirong Chen, Changhong Mou, Ding Wang, Guang Lin
+  image: /images/publications/evera.png
+  thumbnail: /images/publications/thumbnails/evera.png
+  alt: 'EVERA Figure 2: four roles on a frozen backbone generate verified experience, update three adapters, and validate each joint update.'
+  meta:
+    home:
+      en: arXiv:2612.35248
+      zh: arXiv:2612.35248
+    full:
+      en: arXiv:2612.35248
+      zh: arXiv:2612.35248
+  summary:
+    en: EVERA jointly evolves task proposal, image generation, generative solving, and decision-making on a frozen multimodal backbone, using external verification and held-out validation to guide data-free self-improvement.
+    zh: EVERA 在冻结多模态骨干上协同演化任务提议、图像生成、生成式求解与决策四类角色，通过外部验证和留出验证引导无数据自进化。
+  links:
+  - url: https://arxiv.org/abs/2612.35248
+    label:
+      en: arXiv
+      zh: arXiv
 - id: coop-llm-cache
   authorship_role: student_first
   section: journal
