@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "Wentao Wang"
-description              : "Wentao Wang | Incoming Ph.D. student (2027 entry) at Peking University, College of Future Technology, advised by Lei Ma."
+description              : "Wentao Wang | Foundation models, reinforcement learning, and brain-inspired online learning. Incoming Ph.D. student (2027 entry) at Peking University."
 repository               : "Botwwt/Botwwt.github.io"
 url                      : "https://botwwt.github.io"
 baseurl                  : ""

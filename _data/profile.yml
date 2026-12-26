@@ -1,9 +1,8 @@
 updated: '2026.12'
 advisor_url: https://future.pku.edu.cn/szll/jyxln/4779cf6b628a43029c20350e7f1fdf56.htm
 description:
-  en: Wentao Wang, incoming Ph.D. student (2027 entry) at Peking University, College of Future Technology, advised by Lei Ma. Brain-inspired learning, language models, and reinforcement
-    learning.
-  zh: 王文韬，北京大学未来技术学院2027年入学直博生，导师马雷。大连理工大学数理基础科学本科生，专业排名 7/99，研究类脑学习、大语言模型与强化学习。
+  en: Wentao Wang, incoming Ph.D. student (2027 entry) at Peking University, College of Future Technology, advised by Lei Ma. Foundation models, reinforcement learning, and brain-inspired online learning.
+  zh: 王文韬，北京大学未来技术学院2027年入学直博生，导师马雷。大连理工大学数理基础科学本科生，专业排名 7/99，研究基础模型、强化学习与脑启发在线学习。
 labels:
   en:
     home: Wentao Wang — homepage
@@ -17,7 +16,7 @@ labels:
     nav_research: Research
     nav_experience: Experience
     nav_honors: Honors
-    research: Research Interests
+    research: Research Directions
     publications: Publications
     experience: Research Experience
     mentored_by: Mentored by
@@ -50,6 +49,9 @@ labels:
     papers: papers
     scholar: Google Scholar
     filter: Filter publications
+    topic_filter: Filter by research direction
+    all_topics: All directions
+    research_papers: Related papers
     figure: View research figure
     publications_note: Published and accepted work, preprints, and manuscripts under review.
     authorship_note: "* Equal contribution · † Advisor listed first"
@@ -123,6 +125,9 @@ labels:
     papers: 篇论文
     scholar: 谷歌学术
     filter: 筛选论文
+    topic_filter: 按研究方向筛选
+    all_topics: 全部方向
+    research_papers: 对应论文
     figure: 查看研究示意图
     publications_note: 汇集已发表、已录用成果、预印本及在审论文，并标注当前状态。
     authorship_note: "* 共同一作 · † 导师一作"
@@ -159,31 +164,11 @@ intro:
 bio:
   en: 'Currently, I study <strong>Foundational Mathematical Sciences</strong> at <a href="https://www.dlut.edu.cn/">Dalian University of Technology</a>
     (expected graduation: June 2027), and conduct research at Peking University. I previously interned at the Institute of Automation, Chinese Academy of Sciences. My interests
-    lie in <strong>brain-inspired learning, large language models, and reinforcement learning</strong>, with a focus on memory-efficient learning and intelligent
-    decision-making.'
-  zh: 我关注<strong>类脑计算、大语言模型与强化学习</strong>，希望构建高效、低内存的学习方法，以及面向真实约束的智能决策系统。目前在北京大学开展科研实习，曾在中国科学院自动化研究所实习，研究涵盖时序信用分配、长上下文建模、状态空间模型与神经组合优化。
+    focus on <strong>efficient and adaptive foundation models</strong>, connecting brain-inspired online learning, model architecture and multimodal learning, and reinforcement learning and self-evolution.'
+  zh: 我以<strong>高效、可自适应的基础模型</strong>为研究主线，连接脑启发与在线学习、模型架构与多模态学习、强化学习与自进化。目前在北京大学开展科研实习，曾在中国科学院自动化研究所实习。
 announcement:
   en: '<strong>Incoming Ph.D. · 2027:</strong> Peking University, College of Future Technology · Advisor: Prof. Lei Ma.'
   zh: <strong>2027年入学直博生 · 北京大学</strong>，未来技术学院 · 导师：马雷老师。
-research:
-- title:
-    en: Brain-inspired learning
-    zh: 类脑学习与信用分配
-  text:
-    en: Online local learning rules for temporal credit assignment, with low memory cost and biologically inspired dynamics.
-    zh: 探索具生物启发的在线局部学习规则，以低内存开销实现时序信用分配。
-- title:
-    en: Language models & reasoning
-    zh: 大语言模型与长上下文
-  text:
-    en: Decision-making LLMs, long-context restoration, and memory-efficient attention distillation.
-    zh: 研究决策型大语言模型、长上下文能力恢复与线性内存注意力蒸馏。
-- title:
-    en: Learning to make decisions
-    zh: 强化学习与智能决策
-  text:
-    en: Reinforcement learning for sequential decision-making and structured combinatorial optimization.
-    zh: 利用强化学习研究序列决策与具有结构约束的组合优化问题。
 news:
 - date: '2026.09'
   text:

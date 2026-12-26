@@ -1,0 +1,37 @@
+overview:
+  en: I develop methods for efficient, adaptive foundation models, connecting brain-inspired learning, model improvement, and reinforcement learning.
+  zh: 我以高效、可自适应的基础模型为研究主线，连接脑启发学习、模型机制改进与强化学习。
+areas:
+- id: brain
+  title:
+    en: Brain-Inspired & Online Learning
+    zh: 脑启发与在线学习
+  short_title:
+    en: Brain-inspired & online learning
+    zh: 脑启发与在线学习
+  cv_label: Brain-inspired & online learning
+  description:
+    en: Local temporal credit assignment, structured RTRL, and recurrent memory with low activation-memory cost.
+    zh: 研究局部时序信用分配、结构化 RTRL 与低激活内存开销的循环记忆。
+- id: models
+  title:
+    en: Foundation Models & Multimodal Learning
+    zh: 基础模型改进与多模态学习
+  short_title:
+    en: Models & multimodal learning
+    zh: 基础模型与多模态
+  cv_label: Foundation models & multimodal learning
+  description:
+    en: Efficient sequence architectures, long-context distillation, visual reasoning, and multimodal representations.
+    zh: 研究高效序列架构、长上下文蒸馏、视觉推理与多模态表征。
+- id: rl
+  title:
+    en: Reinforcement Learning & Agents
+    zh: 强化学习、自进化与智能体
+  short_title:
+    en: RL & agents
+    zh: 强化学习与智能体
+  cv_label: Reinforcement learning & agents
+  description:
+    en: Verified self-evolution, model post-training, sequential decision-making, and memory in personal agents.
+    zh: 研究可验证的自进化、模型后训练、序列决策与个人智能体记忆。

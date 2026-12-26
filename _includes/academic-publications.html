@@ -8,11 +8,15 @@
     <button type="button" data-filter="selected" aria-pressed="false">{{ t.selected }}</button>
   </div>
 </div>
+<div class="publication-topic-filter" role="group" aria-label="{{ t.topic_filter }}" hidden>
+  <button type="button" data-topic="all" class="is-active" aria-pressed="true">{{ t.all_topics }}</button>
+  {% for area in site.data.research.areas %}<button type="button" data-topic="{{ area.id }}" aria-pressed="false">{{ area.short_title[lang] }}</button>{% endfor %}
+</div>
 <p class="authorship-note">{{ t.authorship_note }}</p>
 {% comment %}Bibliography rows adapted from al-folio v0.16.3, using the existing publication data.{% endcomment %}
 <div class="publications">
   {% for group in site.data.publications.groups %}
-  {% assign group_count = 0 %}{% for paper in site.data.publications.items %}{% if group.roles contains paper.authorship_role %}{% assign group_count = group_count | plus: 1 %}{% endif %}{% endfor %}
+  {% assign group_count = 0 %}{% for paper in site.data.publications.items %}{% if group.statuses contains paper.publication_status %}{% assign group_count = group_count | plus: 1 %}{% endif %}{% endfor %}
   <section class="publication-group publication-group--{{ group.id }}" aria-labelledby="publications-{{ group.id }}">
     <header class="publication-group-heading">
       <h3 id="publications-{{ group.id }}">{{ group.title[lang] }}</h3>
@@ -20,10 +24,10 @@
     </header>
   <ol class="bibliography">
     {% for paper in site.data.publications.items %}
-    {% if group.roles contains paper.authorship_role %}
+    {% if group.statuses contains paper.publication_status %}
     {% assign teaser = paper.thumbnail | default: paper.image %}
     {% assign status = paper.badge[lang] | split: ' | ' | last %}
-    <li id="{{ paper.id }}" class="paper" data-authorship="{{ paper.authorship_role }}" data-selected="{% if paper.selected == false %}false{% else %}true{% endif %}">
+    <li id="{{ paper.id }}" class="paper" data-authorship="{{ paper.authorship_role }}" data-research="{{ paper.research_areas | join: ' ' }}" data-status="{{ paper.publication_status }}" data-selected="{% if paper.selected == false %}false{% else %}true{% endif %}">
       <div class="abbr">
         <span class="badge">{{ paper.venue }}</span>
         {% if teaser %}
@@ -48,6 +52,7 @@
           <p class="byline-role"><span class="author-role">{{ t.authorship_roles[paper.authorship_role] }}</span></p>
         </div>
         {% endif %}
+        <div class="paper-research-tags" aria-label="{{ t.research }}">{% for area in site.data.research.areas %}{% if paper.research_areas contains area.id %}<a href="{% if page.publications_only %}{% if lang == 'zh' %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}{% endif %}#research-{{ area.id }}">{{ area.short_title[lang] }}</a>{% endif %}{% endfor %}</div>
         <p class="periodical"><em>{{ paper.meta[variant][lang] }}</em> <span class="paper-status">· {{ status }}</span></p>
         {% if paper.ccf or paper.impact_factor or paper.recognition %}
         <p class="paper-metrics">

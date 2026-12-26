@@ -9,7 +9,7 @@ publications_only: true
 ---
 <header class="post-header">
   <h1 class="post-title">Publications</h1>
-  <p class="desc">Research in brain-inspired learning, language models, multimodal learning, and intelligent decision-making.</p>
+  <p class="desc">Brain-inspired online learning · Foundation models and multimodal learning · Reinforcement learning and agents.</p>
 </header>
 <section id="publications" class="publications-section">
   {% include academic-publications.html %}

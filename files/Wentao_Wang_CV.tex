@@ -23,7 +23,7 @@
 \hypersetup{colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,
   pdftitle={Wentao Wang - Curriculum Vitae},pdfauthor={Wentao Wang},
   pdfsubject={Academic curriculum vitae},
-  pdfkeywords={Wentao Wang, brain-inspired learning, language models, reinforcement learning}}
+  pdfkeywords={Wentao Wang, foundation models, reinforcement learning, brain-inspired online learning}}
 \titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{2pt}\titlerule]
 \titlespacing*{\section}{0pt}{11pt}{6pt}
 \titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
@@ -53,7 +53,7 @@
 \newcommand{\pubbyline}[2]{%
   {\fontsize{9.5pt}{11.5pt}\selectfont #1\par}\nobreak
   {\fontsize{8.5pt}{10pt}\selectfont\color{muted}#2\par}}
-\newcommand{\pubvenue}[1]{{\small\color{linkblue}#1}\par}
+\newcommand{\pubvenue}[2]{{\small\color{linkblue}#1\hfill{\fontsize{8.5pt}{10pt}\selectfont\color{muted}#2}}\par}
 \newcommand{\award}[2]{%
   {\par\noindent\hangindent=2.3cm\hangafter=1\makebox[2.3cm][l]{\textbf{#1}}#2\par}}
 
@@ -79,8 +79,9 @@ Incoming Ph.D. student, College of Future Technology. Advisor: Prof.\ Lei Ma.
 B.S. in Foundational Mathematical Sciences; expected graduation: June 2027.\par
 GPA: \textbf{4.29/5.00}\quad Weighted average: \textbf{92.9/100}\quad Major rank: \textbf{7/99}
 
-\textbf{Research interests:} Brain-inspired learning and temporal credit assignment; large language models
-and memory-efficient sequence modeling; reinforcement learning and neural combinatorial optimization.
+\textbf{Research focus:} Efficient and adaptive foundation models, with three connected directions:\par
+\textbf{Brain-inspired \& online learning}; foundation models \& multimodal learning;
+reinforcement learning, self-evolution \& agents.
 
 \textbf{Technical skills:} Python, MATLAB, Java; PyTorch, Hugging Face Transformers, TRL, and Unsloth.
 
@@ -122,12 +123,14 @@ and \mbox{Analytic Geometry (100)}. \textbf{English:} CET-6 (460); CET-4 (522).\
 \clearpage
 \section{Publications \& Manuscripts}
 {\small\color{muted}\textsuperscript{*} Equal contribution\quad\textsuperscript{\dag} Advisor listed first.}\par
-\subsection{First-author \& Co-led Research}
+
+\Needspace{10\baselineskip}
+\subsection{Published \& Accepted}
 
 \begin{publication}
 \pubtitle{Global Credit Assignment via Dynamical Criticality}
 \pubauthors{Keren Gao, Guozhang Chen}{}{First author}
-\pubvenue{ICML 2026 (CCF-A), accepted.}
+\pubvenue{ICML 2026 (CCF-A), accepted.}{Brain-inspired \& online learning}
 Criticality-driven online local learning for temporal credit assignment beyond BPTT, with constant activation memory
 and $\mathcal{O}(H)$ auxiliary state. Evaluated accuracy, stability, and scalability in RNNs, ConvRNNs, and SNNs.
 \cvlink{https://openreview.net/forum?id=jI2TM7Kzlu}{OpenReview}
@@ -140,7 +143,7 @@ and $\mathcal{O}(H)$ auxiliary state. Evaluated accuracy, stability, and scalabi
 \begin{publication}
 \pubtitle{LinearARD: Linear-Memory Attention Distillation for RoPE Restoration}
 \pubauthors{Ning Yang\textsuperscript{*\dag}, Hengyu Zhong\textsuperscript{*}, Baoliang Tian, Yuan Zhou, Haijun Zhang, Jun Wang}{\textsuperscript{*}}{Co-first author}
-\pubvenue{NeurIPS 2026 (CCF-A), accepted.}
+\pubvenue{NeurIPS 2026 (CCF-A), accepted.}{Foundation models \& multimodal learning}
 Aligns row-wise dense self-relations between native-RoPE teachers and RoPE-scaled students with an exact
 linear-memory KL objective. Restores \textbf{98.3\%} of short-context performance on LLaMA2-7B scaled from 4K to 32K
 using \textbf{4.25M training tokens}.
@@ -149,18 +152,9 @@ using \textbf{4.25M training tokens}.
 \end{publication}
 
 \begin{publication}
-\pubtitle{EVERA: Data-Free Self-Evolution of Unified Multimodal Models through Verifiable Experience}
-\pubauthors{Junming Liu\textsuperscript{*}, Tianyi Tan, Binghang Lu, Yirong Chen, Changhong Mou, Ding Wang, Guang Lin}{\textsuperscript{*}}{Co-first author}
-\pubvenue{arXiv:2612.35248, preprint, 2026.}
-Data-free self-evolution of a frozen multimodal backbone through four cooperating roles and three adapters.
-External verification, progress-based curriculum rewards, and a validation gate guide joint updates.
-\cvlink{https://arxiv.org/abs/2612.35248}{arXiv}
-\end{publication}
-
-\begin{publication}
 \pubtitle{Cooperative Edge Caching with Large Language Model in Wireless Networks}
 \pubauthors{Ning Yang\textsuperscript{\dag}, Lingtao Ouyang, Haijun Zhang}{}{Student first author}
-\pubvenue{IEEE Transactions on Mobile Computing (CCF-A), accepted (IF 8.8).}
+\pubvenue{IEEE Transactions on Mobile Computing (CCF-A), accepted (IF 8.8).}{Reinforcement learning \& agents}
 Formulates cooperative edge caching as an LLM-native sequential decision problem, with a validated text-to-action
 interface, an SFT+GRPO training pipeline, and an opportunity-aware reward. Evaluates generalization across
 user scales, base-station counts, and request distributions.
@@ -169,19 +163,9 @@ user scales, base-station counts, and request distributions.
 \end{publication}
 
 \begin{publication}
-\pubtitle{Shared Phase and Retention Control for Efficient Adaptive Spectral Recurrence}
-\pubauthors{Hengyu Zhong, Yunhan Jiang, Jialiang An, Meng Lu}{}{First author}
-\pubvenue{arXiv:2609.39082, preprint, 2026.}
-SPARC uses two shared input-dependent controls for retention and phase across heterogeneous spectral modes.
-Its diagonal affine recurrence supports parallel BPTT and exact structured RTRL with constant-memory inference.
-\cvlink{https://arxiv.org/abs/2609.39082}{arXiv}
-\cvlink{https://github.com/Botwwt/sparc}{Code}
-\end{publication}
-
-\begin{publication}
 \pubtitle{MC-TRCM: Observation-Aware Recursive Fusion for Incomplete Mobile and Wearable Mental-Health Feature Views}
 \pubauthors{Lifeng Han, Zining Ren, Hengyu Zhong, Guangyu Zou}{}{First author}
-\pubvenue{ICONIP 2026 (CCF-C), accepted.}
+\pubvenue{ICONIP 2026 (CCF-C), accepted.}{Multimodal representation learning}
 Models asynchronous and incomplete mobile and wearable feature views using explicit missingness information,
 shared-private representations, and task-conditioned recursive fusion. Achieves leading or competitive results
 on six tasks across DepreST-CAT and PSYCHE-D.
@@ -189,44 +173,53 @@ on six tasks across DepreST-CAT and PSYCHE-D.
 \end{publication}
 
 \begin{publication}
-\pubtitle{Cluster-Aware Attention-Based Deep Reinforcement Learning for Pickup and Delivery Problems}
-\pubauthors{Lifeng Han, Guangyu Zou}{}{First author}
-\pubvenue{Applied Intelligence, major revision (IF 3.5).}
-CAADRL combines global self-attention, intra-cluster attention, and a gated dual-decoder to exploit clustered
-structure in pickup-and-delivery problems and reduce inference latency.
-\cvlink{https://arxiv.org/abs/2603.10053}{arXiv}
-\cvlink{https://github.com/Botwwt/CluPDTSP}{Code}
-\end{publication}
-
-\clearpage
-\section{Publications \& Manuscripts (continued)}
-\subsection{Selected Collaborations}
-
-\begin{publication}
-\pubtitle{You Only Think Once: Rescuing Hybrid Vision-Language Models Lost in Thought}
-\pubbyline{Tianyi Tan, \me, Xiaohan Li, Zining Ren, Siyuan Li, Xutao Mao, Rui Qian, Luoxi Zhang, Shiwen Ni}{Second author}
-\pubvenue{arXiv:2611.28100, preprint, 2026.}
-YOTO combines probe-weighted direct answers with at most one failure-monitored reasoning attempt,
-improving visual reasoning in hybrid vision-language models while keeping the model weights frozen.
-\cvlink{https://arxiv.org/abs/2611.28100}{arXiv}
-\end{publication}
-
-\begin{publication}
 \pubtitle{Decision-Making Large Language Model for Wireless Communication: A Comprehensive Survey on Key Techniques}
 \pubbyline{Ning Yang\textsuperscript{\dag}, Mingrui Fan, \me, Haijun Zhang}{Third author; advisor listed first}
-\pubvenue{IEEE Communications Surveys \& Tutorials, published 2025 (IF 50.6).}
+\pubvenue{IEEE Communications Surveys \& Tutorials, published 2025 (IF 50.6).}{Reinforcement learning \& agents}
 \textbf{ESI Highly Cited Paper (Top 1\%).}
 Surveys decision-making LLMs across data construction, architecture adaptation, reasoning control,
 multi-agent coordination, and open challenges.
 \cvlink{https://ieeexplore.ieee.org/document/11180008/}{IEEE Xplore}
 \end{publication}
 
-\subsection{Other Collaborations}
+\Needspace{10\baselineskip}
+\subsection{Preprints}
+
+\begin{publication}
+\pubtitle{EVERA: Data-Free Self-Evolution of Unified Multimodal Models through Verifiable Experience}
+\pubauthors{Junming Liu\textsuperscript{*}, Tianyi Tan, Binghang Lu, Yirong Chen, Changhong Mou, Ding Wang, Guang Lin}{\textsuperscript{*}}{Co-first author}
+\pubvenue{arXiv:2612.35248, preprint, 2026.}{Reinforcement learning \& agents}
+Data-free self-evolution of a frozen multimodal backbone through four cooperating roles and three adapters.
+External verification, progress-based curriculum rewards, and a validation gate guide joint updates.
+\cvlink{https://arxiv.org/abs/2612.35248}{arXiv}
+\end{publication}
+
+\begin{publication}
+\pubtitle{Shared Phase and Retention Control for Efficient Adaptive Spectral Recurrence}
+\pubauthors{Hengyu Zhong, Yunhan Jiang, Jialiang An, Meng Lu}{}{First author}
+\pubvenue{arXiv:2609.39082, preprint, 2026.}{Foundation models; online learning}
+SPARC uses two shared input-dependent controls for retention and phase across heterogeneous spectral modes.
+Its diagonal affine recurrence supports parallel BPTT and exact structured RTRL with constant-memory inference.
+\cvlink{https://arxiv.org/abs/2609.39082}{arXiv}
+\cvlink{https://github.com/Botwwt/sparc}{Code}
+\end{publication}
+
+\clearpage
+\subsection{Preprints (continued)}
+
+\begin{publication}
+\pubtitle{You Only Think Once: Rescuing Hybrid Vision-Language Models Lost in Thought}
+\pubbyline{Tianyi Tan, \me, Xiaohan Li, Zining Ren, Siyuan Li, Xutao Mao, Rui Qian, Luoxi Zhang, Shiwen Ni}{Second author}
+\pubvenue{arXiv:2611.28100, preprint, 2026.}{Foundation models \& multimodal learning}
+YOTO combines probe-weighted direct answers with at most one failure-monitored reasoning attempt,
+improving visual reasoning in hybrid vision-language models while keeping the model weights frozen.
+\cvlink{https://arxiv.org/abs/2611.28100}{arXiv}
+\end{publication}
 
 \begin{publication}
 \pubtitle{VisAlloc: Allocating Visual Supervision for On-Policy Self-Distillation}
 \pubbyline{Haoran Xu\textsuperscript{*}, Tian Chen\textsuperscript{*}, Yuhe Wu, Yanbo Zhao, Junchi Liao, Hongyu Wang, Jiaze Li, \me, Yanfeng Li, Rui Qian}{Co-author}
-\pubvenue{arXiv:2611.25069, preprint, 2026.}
+\pubvenue{arXiv:2611.25069, preprint, 2026.}{Foundation models \& multimodal learning}
 Combines sample-level visual filtering with token-level counterfactual reweighting to improve on-policy
 self-distillation for visual reasoning.
 \cvlink{https://arxiv.org/abs/2611.25069}{arXiv}
@@ -236,11 +229,24 @@ self-distillation for visual reasoning.
 \begin{publication}
 \pubtitle{Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents}
 \pubbyline{Xutao Mao\textsuperscript{*}, Liangjie Zhao\textsuperscript{*}, Leyao Wang, Rui Qian, Qiang Huang, \me, Bo Han, Xiang Zheng, Cong Wang}{Co-author}
-\pubvenue{arXiv:2607.10526, preprint, 2026.}
+\pubvenue{arXiv:2607.10526, preprint, 2026.}{Reinforcement learning \& agents}
 Introduces PASB, a 1,600-task benchmark measuring whether personal agents store user claims and rely on them
 in subsequent sessions.
 \cvlink{https://arxiv.org/abs/2607.10526}{arXiv}
 \cvlink{https://github.com/henrymao2004/agent-sycophancy}{Code}
+\end{publication}
+
+\Needspace{10\baselineskip}
+\subsection{Manuscripts Under Review}
+
+\begin{publication}
+\pubtitle{Cluster-Aware Attention-Based Deep Reinforcement Learning for Pickup and Delivery Problems}
+\pubauthors{Lifeng Han, Guangyu Zou}{}{First author}
+\pubvenue{Applied Intelligence, major revision (IF 3.5).}{Reinforcement learning \& agents}
+CAADRL combines global self-attention, intra-cluster attention, and a gated dual-decoder to exploit clustered
+structure in pickup-and-delivery problems and reduce inference latency.
+\cvlink{https://arxiv.org/abs/2603.10053}{arXiv}
+\cvlink{https://github.com/Botwwt/CluPDTSP}{Code}
 \end{publication}
 
 \section{Honors \& Awards}

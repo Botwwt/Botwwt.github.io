@@ -52,17 +52,29 @@ document.querySelectorAll('.publication-filter').forEach((filter) => {
   const papers = section.querySelectorAll('.paper');
   const groups = section.querySelectorAll('.publication-group');
   const buttons = filter.querySelectorAll('button');
+  const topicFilter = section.querySelector('.publication-topic-filter');
+  const topicButtons = topicFilter.querySelectorAll('button');
   const status = section.querySelector('.filter-status');
+  let selectedFilter = 'all';
+  let selectedTopic = 'all';
   filter.hidden = false;
-  function applyFilter(value) {
+  topicFilter.hidden = false;
+  function applyFilters() {
     let visible = 0;
     buttons.forEach((button) => {
-      const active = button.dataset.filter === value;
+      const active = button.dataset.filter === selectedFilter;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    topicButtons.forEach((button) => {
+      const active = button.dataset.topic === selectedTopic;
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
     papers.forEach((paper) => {
-      paper.hidden = value !== 'all' && paper.dataset.selected !== 'true';
+      const featured = selectedFilter === 'all' || paper.dataset.selected === 'true';
+      const topic = selectedTopic === 'all' || paper.dataset.research.split(' ').includes(selectedTopic);
+      paper.hidden = !featured || !topic;
       if (!paper.hidden) visible += 1;
     });
     groups.forEach((group) => {
@@ -74,14 +86,32 @@ document.querySelectorAll('.publication-filter').forEach((filter) => {
       ? `显示 ${visible} 篇论文` : `${visible} publications shown`;
   }
   buttons.forEach((button) => {
-    button.addEventListener('click', () => applyFilter(button.dataset.filter));
+    button.addEventListener('click', () => {
+      selectedFilter = button.dataset.filter;
+      applyFilters();
+    });
   });
-  window.addEventListener('hashchange', () => {
-    const paper = document.getElementById(window.location.hash.slice(1));
+  topicButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      selectedTopic = button.dataset.topic;
+      applyFilters();
+    });
+  });
+  function revealPaper(hash) {
+    const paper = document.getElementById(hash.slice(1));
     if (paper?.hidden && section.contains(paper)) {
-      applyFilter('all');
+      selectedFilter = 'all';
+      selectedTopic = 'all';
+      applyFilters();
       paper.scrollIntoView();
     }
+  }
+  window.addEventListener('hashchange', () => revealPaper(window.location.hash));
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const url = new URL(link.href);
+    if (url.origin === location.origin && url.pathname === location.pathname) revealPaper(url.hash);
   });
 });
 
