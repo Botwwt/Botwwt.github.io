@@ -43,9 +43,21 @@
   \Needspace{5\baselineskip}%
   \par\addvspace{5pt}\textbf{#1}\hfill #2\par
   \textit{#3}\par\vspace{-2pt}}
-\newenvironment{publication}{%
-  \par\addvspace{5pt}\noindent\begin{minipage}{\linewidth}\raggedright\fontsize{10pt}{12pt}\selectfont
+\newenvironment{publication}[1]{%
+  \par\addvspace{6pt}\noindent\phantomsection\label{pub:#1}%
+  \makebox[.06\linewidth][l]{\footnotesize\color{linkblue}\textbf{[#1]}}%
+  \begin{minipage}[t]{.94\linewidth}\raggedright\setlength{\parskip}{0pt}\fontsize{10pt}{12pt}\selectfont
 }{\end{minipage}\par}
+\newcommand{\researchgroup}[2]{%
+  \Needspace{9\baselineskip}\par\addvspace{10pt}%
+  {\large\bfseries\color{linkblue}#1\quad #2\par}%
+  \vspace{2pt}{\color{linkblue}\hrule height .4pt}\vspace{3pt}}
+\newcommand{\pubstatus}[2]{%
+  \Needspace{7\baselineskip}\par\addvspace{6pt}%
+  {\small\bfseries #1\hfill\normalfont\footnotesize\color{muted}#2\par}}
+\newcommand{\researchline}[3]{%
+  \par\addvspace{3pt}\noindent\textbf{#1}\quad #2\par
+  {\small\color{muted}#3\par}}
 \newcommand{\pubtitle}[1]{\textbf{#1}\par}
 \newcommand{\pubauthors}[3]{%
   {\me#2\hspace{.7em}{\setlength{\fboxsep}{2.5pt}\colorbox{authorbg}{\fontsize{8.5pt}{10pt}\selectfont\color{linkblue}#3}}}\par\nobreak
@@ -53,7 +65,7 @@
 \newcommand{\pubbyline}[2]{%
   {\fontsize{9.5pt}{11.5pt}\selectfont #1\par}\nobreak
   {\fontsize{8.5pt}{10pt}\selectfont\color{muted}#2\par}}
-\newcommand{\pubvenue}[2]{{\small\color{linkblue}#1\hfill{\fontsize{8.5pt}{10pt}\selectfont\color{muted}#2}}\par}
+\newcommand{\pubvenue}[2]{{\small\color{linkblue}#1}\par}
 \newcommand{\award}[2]{%
   {\par\noindent\hangindent=2.3cm\hangafter=1\makebox[2.3cm][l]{\textbf{#1}}#2\par}}
 
@@ -71,7 +83,7 @@
   \includegraphics[width=\linewidth]{photo.png}
 \end{minipage}
 
-\section{Education \& Research Profile}
+\section{Education}
 \textbf{Peking University}\hfill 2027 entry (incoming)\par
 Incoming Ph.D. student, College of Future Technology. Advisor: Prof.\ Lei Ma.
 
@@ -79,15 +91,15 @@ Incoming Ph.D. student, College of Future Technology. Advisor: Prof.\ Lei Ma.
 B.S. in Foundational Mathematical Sciences; expected graduation: June 2027.\par
 GPA: \textbf{4.29/5.00}\quad Weighted average: \textbf{92.9/100}\quad Major rank: \textbf{7/99}
 
-\textbf{Research focus:} Efficient and adaptive foundation models, with three connected directions:\par
-\textbf{Brain-inspired \& online learning}; foundation models \& multimodal learning;
-reinforcement learning, self-evolution \& agents.
+\section{Research Overview}
+I develop methods for efficient and adaptive foundation models, organized around three connected directions.
 
-\textbf{Technical skills:} Python, MATLAB, Java; PyTorch, Hugging Face Transformers, TRL, and Unsloth.
-
-{\raggedright\textbf{Selected coursework (scores out of 100):} Mathematical Analysis (99), Advanced Algebra (99),
-\mbox{Probability} (99), Data Structures and Algorithms (99), Optimization (99), \mbox{Programming and Algorithms (100)},
-and \mbox{Analytic Geometry (100)}. \textbf{English:} CET-6 (460); CET-4 (522).\par}
+\researchline{I. Brain-Inspired \& Online Learning}{Temporal credit assignment and recurrent memory.}{%
+Representative work: Global Credit Assignment \hyperref[pub:B1]{[B1]}; SPARC \hyperref[pub:B2]{[B2]}.}
+\researchline{II. Foundation Models \& Multimodal Learning}{Efficient architectures, distillation and reasoning.}{%
+Representative work: LinearARD \hyperref[pub:F1]{[F1]}; SPARC \hyperref[pub:B2]{[B2]}; YOTO \hyperref[pub:F3]{[F3]}; VisAlloc \hyperref[pub:F4]{[F4]}.}
+\researchline{III. Reinforcement Learning \& Agents}{Self-evolution, post-training and sequential decisions.}{%
+Representative work: CoopLLM-Cache \hyperref[pub:R1]{[R1]}; EVERA \hyperref[pub:R3]{[R3]}; CAADRL \hyperref[pub:R5]{[R5]}.}
 
 \section{Research Experience}
 \experience{Peking University}{Oct.\ 2025 -- Present}{Research Intern; mentored by Guozhang Chen}
@@ -121,13 +133,15 @@ and \mbox{Analytic Geometry (100)}. \textbf{English:} CET-6 (460); CET-4 (522).\
 \end{itemize}
 
 \clearpage
-\section{Publications \& Manuscripts}
-{\small\color{muted}\textsuperscript{*} Equal contribution\quad\textsuperscript{\dag} Advisor listed first.}\par
+\section{Research \& Publications}
+{\small\color{muted}5 published/accepted; 5 preprints; 1 under review.\quad
+\textsuperscript{*} Equal contribution\quad\textsuperscript{\dag} Advisor first.}\par
 
-\Needspace{10\baselineskip}
-\subsection{Published \& Accepted}
+\researchgroup{I}{Brain-Inspired \& Online Learning}
 
-\begin{publication}
+\pubstatus{Published \& Accepted}{1 paper}
+
+\begin{publication}{B1}
 \pubtitle{Global Credit Assignment via Dynamical Criticality}
 \pubauthors{Keren Gao, Guozhang Chen}{}{First author}
 \pubvenue{ICML 2026 (CCF-A), accepted.}{Brain-inspired \& online learning}
@@ -140,7 +154,25 @@ and $\mathcal{O}(H)$ auxiliary state. Evaluated accuracy, stability, and scalabi
 \cvlink{https://event.baai.ac.cn/live/1033}{Replay}}
 \end{publication}
 
-\begin{publication}
+
+\pubstatus{Preprints}{1 paper}
+
+\begin{publication}{B2}
+\pubtitle{Shared Phase and Retention Control for Efficient Adaptive Spectral Recurrence}
+\pubauthors{Hengyu Zhong, Yunhan Jiang, Jialiang An, Meng Lu}{}{First author}
+\pubvenue{arXiv:2609.39082, preprint, 2026.}{Foundation models; online learning}
+SPARC uses two shared input-dependent controls for retention and phase across heterogeneous spectral modes.
+Its diagonal affine recurrence supports parallel BPTT and exact structured RTRL with constant-memory inference.
+\cvlink{https://arxiv.org/abs/2609.39082}{arXiv}
+\cvlink{https://github.com/Botwwt/sparc}{Code}
+\end{publication}
+
+
+\researchgroup{II}{Foundation Models \& Multimodal Learning}
+
+\pubstatus{Published \& Accepted}{2 papers}
+
+\begin{publication}{F1}
 \pubtitle{LinearARD: Linear-Memory Attention Distillation for RoPE Restoration}
 \pubauthors{Ning Yang\textsuperscript{*\dag}, Hengyu Zhong\textsuperscript{*}, Baoliang Tian, Yuan Zhou, Haijun Zhang, Jun Wang}{\textsuperscript{*}}{Co-first author}
 \pubvenue{NeurIPS 2026 (CCF-A), accepted.}{Foundation models \& multimodal learning}
@@ -151,7 +183,47 @@ using \textbf{4.25M training tokens}.
 \cvlink{https://github.com/gracefulning/LinearARD}{Code}
 \end{publication}
 
-\begin{publication}
+\begin{publication}{F2}
+\pubtitle{MC-TRCM: Observation-Aware Recursive Fusion for Incomplete Mobile and Wearable Mental-Health Feature Views}
+\pubauthors{Lifeng Han, Zining Ren, Hengyu Zhong, Guangyu Zou}{}{First author}
+\pubvenue{ICONIP 2026 (CCF-C), accepted.}{Multimodal representation learning}
+Models asynchronous and incomplete mobile and wearable feature views using explicit missingness information,
+shared-private representations, and task-conditioned recursive fusion. Achieves leading or competitive results
+on six tasks across DepreST-CAT and PSYCHE-D.
+\cvlink{https://github.com/Botwwt/MC-TRCM}{Code}
+\end{publication}
+
+
+\pubstatus{Preprints}{2 papers}
+
+\begin{publication}{F3}
+\pubtitle{You Only Think Once: Rescuing Hybrid Vision-Language Models Lost in Thought}
+\pubbyline{Tianyi Tan, \me, Xiaohan Li, Zining Ren, Siyuan Li, Xutao Mao, Rui Qian, Luoxi Zhang, Shiwen Ni}{Second author}
+\pubvenue{arXiv:2611.28100, preprint, 2026.}{Foundation models \& multimodal learning}
+YOTO combines probe-weighted direct answers with at most one failure-monitored reasoning attempt,
+improving visual reasoning in hybrid vision-language models while keeping the model weights frozen.
+\cvlink{https://arxiv.org/abs/2611.28100}{arXiv}
+\end{publication}
+
+\begin{publication}{F4}
+\pubtitle{VisAlloc: Allocating Visual Supervision for On-Policy Self-Distillation}
+\pubbyline{Haoran Xu\textsuperscript{*}, Tian Chen\textsuperscript{*}, Yuhe Wu, Yanbo Zhao, Junchi Liao, Hongyu Wang, Jiaze Li, \me, Yanfeng Li, Rui Qian}{Co-author}
+\pubvenue{arXiv:2611.25069, preprint, 2026.}{Foundation models \& multimodal learning}
+Combines sample-level visual filtering with token-level counterfactual reweighting to improve on-policy
+self-distillation for visual reasoning.
+\cvlink{https://arxiv.org/abs/2611.25069}{arXiv}
+\cvlink{https://github.com/Kaelyn01/VisAlloc}{Code}
+\end{publication}
+
+
+\clearpage
+\section{Research \& Publications (continued)}
+
+\researchgroup{III}{Reinforcement Learning, Self-Evolution \& Agents}
+
+\pubstatus{Published \& Accepted}{2 papers}
+
+\begin{publication}{R1}
 \pubtitle{Cooperative Edge Caching with Large Language Model in Wireless Networks}
 \pubauthors{Ning Yang\textsuperscript{\dag}, Lingtao Ouyang, Haijun Zhang}{}{Student first author}
 \pubvenue{IEEE Transactions on Mobile Computing (CCF-A), accepted (IF 8.8).}{Reinforcement learning \& agents}
@@ -162,17 +234,7 @@ user scales, base-station counts, and request distributions.
 \cvlink{https://github.com/gracefulning/CoopLLM-Cache}{Code}
 \end{publication}
 
-\begin{publication}
-\pubtitle{MC-TRCM: Observation-Aware Recursive Fusion for Incomplete Mobile and Wearable Mental-Health Feature Views}
-\pubauthors{Lifeng Han, Zining Ren, Hengyu Zhong, Guangyu Zou}{}{First author}
-\pubvenue{ICONIP 2026 (CCF-C), accepted.}{Multimodal representation learning}
-Models asynchronous and incomplete mobile and wearable feature views using explicit missingness information,
-shared-private representations, and task-conditioned recursive fusion. Achieves leading or competitive results
-on six tasks across DepreST-CAT and PSYCHE-D.
-\cvlink{https://github.com/Botwwt/MC-TRCM}{Code}
-\end{publication}
-
-\begin{publication}
+\begin{publication}{R2}
 \pubtitle{Decision-Making Large Language Model for Wireless Communication: A Comprehensive Survey on Key Techniques}
 \pubbyline{Ning Yang\textsuperscript{\dag}, Mingrui Fan, \me, Haijun Zhang}{Third author; advisor listed first}
 \pubvenue{IEEE Communications Surveys \& Tutorials, published 2025 (IF 50.6).}{Reinforcement learning \& agents}
@@ -182,10 +244,10 @@ multi-agent coordination, and open challenges.
 \cvlink{https://ieeexplore.ieee.org/document/11180008/}{IEEE Xplore}
 \end{publication}
 
-\Needspace{10\baselineskip}
-\subsection{Preprints}
 
-\begin{publication}
+\pubstatus{Preprints}{2 papers}
+
+\begin{publication}{R3}
 \pubtitle{EVERA: Data-Free Self-Evolution of Unified Multimodal Models through Verifiable Experience}
 \pubauthors{Junming Liu\textsuperscript{*}, Tianyi Tan, Binghang Lu, Yirong Chen, Changhong Mou, Ding Wang, Guang Lin}{\textsuperscript{*}}{Co-first author}
 \pubvenue{arXiv:2612.35248, preprint, 2026.}{Reinforcement learning \& agents}
@@ -194,39 +256,7 @@ External verification, progress-based curriculum rewards, and a validation gate 
 \cvlink{https://arxiv.org/abs/2612.35248}{arXiv}
 \end{publication}
 
-\begin{publication}
-\pubtitle{Shared Phase and Retention Control for Efficient Adaptive Spectral Recurrence}
-\pubauthors{Hengyu Zhong, Yunhan Jiang, Jialiang An, Meng Lu}{}{First author}
-\pubvenue{arXiv:2609.39082, preprint, 2026.}{Foundation models; online learning}
-SPARC uses two shared input-dependent controls for retention and phase across heterogeneous spectral modes.
-Its diagonal affine recurrence supports parallel BPTT and exact structured RTRL with constant-memory inference.
-\cvlink{https://arxiv.org/abs/2609.39082}{arXiv}
-\cvlink{https://github.com/Botwwt/sparc}{Code}
-\end{publication}
-
-\clearpage
-\subsection{Preprints (continued)}
-
-\begin{publication}
-\pubtitle{You Only Think Once: Rescuing Hybrid Vision-Language Models Lost in Thought}
-\pubbyline{Tianyi Tan, \me, Xiaohan Li, Zining Ren, Siyuan Li, Xutao Mao, Rui Qian, Luoxi Zhang, Shiwen Ni}{Second author}
-\pubvenue{arXiv:2611.28100, preprint, 2026.}{Foundation models \& multimodal learning}
-YOTO combines probe-weighted direct answers with at most one failure-monitored reasoning attempt,
-improving visual reasoning in hybrid vision-language models while keeping the model weights frozen.
-\cvlink{https://arxiv.org/abs/2611.28100}{arXiv}
-\end{publication}
-
-\begin{publication}
-\pubtitle{VisAlloc: Allocating Visual Supervision for On-Policy Self-Distillation}
-\pubbyline{Haoran Xu\textsuperscript{*}, Tian Chen\textsuperscript{*}, Yuhe Wu, Yanbo Zhao, Junchi Liao, Hongyu Wang, Jiaze Li, \me, Yanfeng Li, Rui Qian}{Co-author}
-\pubvenue{arXiv:2611.25069, preprint, 2026.}{Foundation models \& multimodal learning}
-Combines sample-level visual filtering with token-level counterfactual reweighting to improve on-policy
-self-distillation for visual reasoning.
-\cvlink{https://arxiv.org/abs/2611.25069}{arXiv}
-\cvlink{https://github.com/Kaelyn01/VisAlloc}{Code}
-\end{publication}
-
-\begin{publication}
+\begin{publication}{R4}
 \pubtitle{Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents}
 \pubbyline{Xutao Mao\textsuperscript{*}, Liangjie Zhao\textsuperscript{*}, Leyao Wang, Rui Qian, Qiang Huang, \me, Bo Han, Xiang Zheng, Cong Wang}{Co-author}
 \pubvenue{arXiv:2607.10526, preprint, 2026.}{Reinforcement learning \& agents}
@@ -236,10 +266,10 @@ in subsequent sessions.
 \cvlink{https://github.com/henrymao2004/agent-sycophancy}{Code}
 \end{publication}
 
-\Needspace{10\baselineskip}
-\subsection{Manuscripts Under Review}
 
-\begin{publication}
+\pubstatus{Under Review}{1 paper}
+
+\begin{publication}{R5}
 \pubtitle{Cluster-Aware Attention-Based Deep Reinforcement Learning for Pickup and Delivery Problems}
 \pubauthors{Lifeng Han, Guangyu Zou}{}{First author}
 \pubvenue{Applied Intelligence, major revision (IF 3.5).}{Reinforcement learning \& agents}
@@ -249,6 +279,7 @@ structure in pickup-and-delivery problems and reduce inference latency.
 \cvlink{https://github.com/Botwwt/CluPDTSP}{Code}
 \end{publication}
 
+\clearpage
 \section{Honors \& Awards}
 \award{Nov.\ 2026}{\textbf{National Second Prize}, \textquotedblleft Challenge Cup\textquotedblright\\China College Students' Business Plan Competition.}
 \award{Jun.\ 2026}{\textbf{Bronze Medal}, Kaggle BirdCLEF+ 2026.}
@@ -266,5 +297,12 @@ structure in pickup-and-delivery problems and reduce inference latency.
   \item \textbf{Academic exchange:} National University of Singapore summer program.
   \item \textbf{Research training:} Core team member of a Liaoning provincial undergraduate innovation project (2024).
 \end{itemize}
+
+\section{Technical Skills \& Coursework}
+\textbf{Technical skills:} Python, MATLAB, Java; PyTorch, Hugging Face Transformers, TRL, and Unsloth.
+
+{\raggedright\textbf{Selected coursework (scores out of 100):} Mathematical Analysis (99), Advanced Algebra (99),
+\mbox{Probability} (99), Data Structures and Algorithms (99), Optimization (99), \mbox{Programming and Algorithms (100)},
+and \mbox{Analytic Geometry (100)}. \textbf{English:} CET-6 (460); CET-4 (522).\par}
 
 \end{document}
